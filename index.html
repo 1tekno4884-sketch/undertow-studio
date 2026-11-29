@@ -501,7 +501,7 @@ details.feat.fb summary>.ms:first-child{color:var(--primary)}
 .nav-link:hover{background:color-mix(in srgb,var(--primary) 12%,transparent)}
 @media (max-width:520px){.nav-link .lbl{display:none}}
 
-/* "Recently updated" stamp: shown for 24 hours after an app's data-updated time. */
+/* "Recently updated" stamp: shown for 7 days after an app's data-updated time ("Recently updated" the first day, then "Updated N days ago"). */
 .tag.new{background:color-mix(in srgb,var(--accent,#2f8cff) 22%,transparent);color:inherit;font-weight:700}
 .tag.new .ms{color:var(--accent,#2f8cff)}
 
@@ -1498,10 +1498,12 @@ main{padding-top:72px}
   var now=Date.now();
   document.querySelectorAll('[data-updated]').forEach(function(c){
     var t=Date.parse(c.getAttribute('data-updated'));
-    if(isNaN(t)||now-t>864e5||now<t-36e5)return;
+    if(isNaN(t)||now-t>7*864e5||now<t-36e5)return;   // badge stays for 7 days
     var meta=c.querySelector('.meta'); if(!meta)return;
+    var d=Math.floor((now-t)/864e5);
+    var label=d<1?'Recently updated':d===1?'Updated yesterday':'Updated '+d+' days ago';
     var b=document.createElement('span'); b.className='tag new';
-    b.innerHTML='<span class="ms">new_releases</span>Recently updated';
+    b.innerHTML='<span class="ms">new_releases</span>'+label;
     meta.insertBefore(b,meta.firstChild);
   });
 })();
