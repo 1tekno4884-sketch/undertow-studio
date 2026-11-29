@@ -668,7 +668,7 @@ main{padding-top:72px}
         <a class="btn glass" href="https://www.youtube.com/@Braydens_Tech" target="_blank" rel="noopener"><span class="ms fill">smart_display</span>YouTube channel</a>
       </div>
       <div class="stats rise d6">
-        <div><b data-count="5">5</b>Downloads</div>
+        <div><b data-count="9">9</b>Downloads</div>
         <div><b data-count="8">8</b>Android apps</div>
         <div><b data-count="1">1</b>Operating system</div>
       </div>
@@ -1563,6 +1563,8 @@ main{padding-top:72px}
   }
 
   // count-up
+  (function(){var c=document.querySelectorAll('.card'),a=document.querySelectorAll('.group[data-cat="android"] .card'),q=document.querySelectorAll('[data-count]');
+    if(c.length&&q.length>2){q[0].dataset.count=c.length;q[1].dataset.count=a.length;q[2].dataset.count=c.length-a.length}})();
   [].forEach.call(document.querySelectorAll('[data-count]'),function(el){
     var to=+el.dataset.count;if(reduce||!to)return;var t0=performance.now()+900;el.textContent='0';
     (function tick(t){var p=Math.min(1,Math.max(0,(t-t0)/1100));el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(performance.now());
