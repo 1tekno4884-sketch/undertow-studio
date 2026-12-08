@@ -217,6 +217,34 @@
    "author": {
     "@id": "https://1tekno4884-sketch.github.io/undertow-studio/#brayden"
    }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Ripple (Android 7 beta)",
+   "applicationCategory": "SocialNetworkingApplication",
+   "operatingSystem": "Android 7.0+",
+   "softwareVersion": "1.9-a7",
+   "fileSize": "11.4MB",
+   "description": "Experimental Android 7 build of Ripple. Some effects (blur, glass) are reduced.",
+   "downloadUrl": "https://1tekno4884-sketch.github.io/undertow-studio/Ripple-Android7.apk",
+   "url": "https://1tekno4884-sketch.github.io/undertow-studio/#betas",
+   "isAccessibleForFree": true,
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+   "author": { "@id": "https://1tekno4884-sketch.github.io/undertow-studio/#brayden" }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "name": "Sonar (Android 7 beta)",
+   "applicationCategory": "CommunicationApplication",
+   "operatingSystem": "Android 7.0+",
+   "softwareVersion": "2.6-a7",
+   "fileSize": "94.9MB",
+   "description": "Experimental Android 7 build of Sonar. Some effects and call extras are reduced.",
+   "downloadUrl": "https://github.com/1tekno4884-sketch/undertow-studio/releases/download/sonar-2.6-a7/Sonar-Android7.apk",
+   "url": "https://1tekno4884-sketch.github.io/undertow-studio/#betas",
+   "isAccessibleForFree": true,
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+   "author": { "@id": "https://1tekno4884-sketch.github.io/undertow-studio/#brayden" }
   }
  ]
 }
@@ -731,6 +759,8 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
 @media (prefers-reduced-motion:reduce){.card,.help-card,.reveal-h{transform:none!important;opacity:1!important}}
 
 </style>
+<noscript><style>.card{opacity:1!important;transform:none!important}</style></noscript>
+<style>.beta-chip{height:22px;margin-left:6px;vertical-align:middle;font-size:11px}</style>
 </head>
 <body>
 
@@ -738,6 +768,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
   <div class="wrap">
     <a class="brand" href="#top"><span class="brand-dot"><span class="ms fill">waves</span></span>Undertow Studio</a>
     <div class="spacer"></div>
+    <a class="nav-link" href="#betas" title="Experimental Android 7 builds of Ripple and Sonar"><span class="ms">science</span><span class="lbl">Betas</span></a>
     <a class="nav-link" href="archive.html" title="Older versions of every app"><span class="ms">history</span><span class="lbl">Version archive</span></a>
     <a class="icon-btn" href="https://www.youtube.com/@Braydens_Tech" target="_blank" rel="noopener" aria-label="YouTube channel" title="YouTube: Braydens_Tech"><span class="ms fill">smart_display</span></a>
     <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="ms" id="themeIcon">dark_mode</span></button>
@@ -781,6 +812,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
         <button class="chip" data-filter="all" aria-pressed="true"><span class="ms">check</span>All</button>
         <button class="chip" data-filter="android" aria-pressed="false"><span class="ms">check</span>Android apps</button>
         <button class="chip" data-filter="os" aria-pressed="false"><span class="ms">check</span>Operating systems</button>
+        <button class="chip" data-filter="betas" aria-pressed="false"><span class="ms">check</span>Betas</button>
       </div>
     </div>
 
@@ -1334,6 +1366,116 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
       </div>
     </section>
 
+    <!-- ===== Betas ===== -->
+    <section class="group" data-cat="betas" id="betas" style="scroll-margin-top:88px">
+      <div class="group-title"><span class="ic"><span class="ms fill">science</span></span><h3>Betas</h3></div>
+      <p class="group-desc"><b>Experimental Android 7 builds.</b> These are Ripple and Sonar rebuilt to run on Android 7.0 and 7.1 (the normal apps need Android 10). They have been tested on an Android 7.1 emulator, not on many real phones, and some features are reduced (blur and glass effects, call system integration, a few beta features). They install over the normal app with the same account, and the version ends in <code>-a7</code>. Please send feedback if something breaks.</p>
+      <div class="grid">
+
+        <article class="card" style="--accent:#1565ff" data-updated="2026-12-07T23:30:00-06:00">
+          <div class="card-top">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="18 18 72 72"><defs><linearGradient id="riig1b" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108"><stop offset="0" stop-color="#0E1B2E"/><stop offset="1" stop-color="#06323F"/></linearGradient><linearGradient id="riig2b" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="78" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.60"/><stop offset="1" stop-color="#4FD1E8" stop-opacity="0.60"/></linearGradient><linearGradient id="riig3b" gradientUnits="userSpaceOnUse" x1="41" y1="0" x2="67" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#7FF0E0"/></linearGradient><linearGradient id="riig4b" gradientUnits="userSpaceOnUse" x1="42" y1="28" x2="66" y2="62"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E6FBF8"/><stop offset="1" stop-color="#7FF0E0"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#riig1b)"/><path d="M0,0h108v60c-30,-8 -60,-30 -108,-20z" fill="#FFFFFF" fill-opacity="0.04"/><path d="M30,74a24,6.5 0,1 0,48 0a24,6.5 0,1 0,-48 0z" fill="none" stroke="url(#riig2b)" stroke-width="2.6"/><path d="M41,74a13,3.4 0,1 0,26 0a13,3.4 0,1 0,-26 0z" fill="none" stroke="url(#riig3b)" stroke-width="2.6"/><path d="M54,22C54,22 40,38.5 40,49.5A14,14 0,0 0,68 49.5C68,38.5 54,22 54,22Z" fill="url(#riig4b)"/><path d="M47.5,45.5c0.4,-3.6 2.6,-7.4 4.6,-10.2" fill="none" stroke="#1E88A8" stroke-width="2.6" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h4>Ripple <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
+              <span class="byline"><span class="av">B</span>Made by Brayden</span>
+            </div>
+          </div>
+          <p class="tagline">Make some waves, on an older phone.</p>
+          <p class="desc">The Ripple social app (Shorts, posts, Pools, stories and chats) built for Android 7.0 and newer. Same account, same servers, same look, with a few effects turned down.</p>
+          <div class="meta">
+            <span class="tag"><span class="ms">science</span>Beta</span>
+            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
+            <span class="tag"><span class="ms">sell</span>v1.9-a7</span>
+          </div>
+          <details class="feat" open>
+            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">blur_off</span><span><b>No blur or glass</b>: Sea Glass is a plain tint, backdrops use a pre-blurred copy of your photo, and sensitive images stay hidden instead of blurred.</span></li>
+              <li><span class="ms">vibration</span><span><b>Simpler haptics</b>: one plain buzz instead of the different haptic feels.</span></li>
+              <li><span class="ms">notifications</span><span><b>Notifications</b>: Android 7 has no per-category notification settings, so there is one switch for the whole app.</span></li>
+              <li><span class="ms">block</span><span><b>Not available on Android 7</b>: the owner backup export. The app says so instead of crashing.</span></li>
+              <li><span class="ms">verified</span><span><b>Same account and servers</b>: sign in with the same username and password; everything else works as in Ripple.</span></li>
+            </ul></div></div>
+          </details>
+          <div class="card-actions">
+            <a class="btn dl" href="Ripple-Android7.apk" download="Ripple-Android7.apk" data-name="Ripple (Android 7 beta)"><span class="ms">download</span>Download APK</a>
+            <span class="size"><span class="ms">folder_zip</span>11.4 MB</span>
+          </div>
+          <details class="feat fb" data-app="Ripple (Android 7 beta)">
+            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div>
+              <form class="fb-form" novalidate>
+                <div class="fb-kinds" role="group" aria-label="Type of feedback">
+                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
+                </div>
+                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
+                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
+                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
+                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
+              </form>
+            </div></div>
+          </details>
+        </article>
+
+        <article class="card" style="--accent:#1494b8" data-updated="2026-12-07T23:30:00-06:00">
+          <div class="card-top">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="18 18 72 72"><defs><linearGradient id="soig1b" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108"><stop offset="0" stop-color="#0E1B2E"/><stop offset="1" stop-color="#06323F"/></linearGradient><linearGradient id="soig2b" gradientUnits="userSpaceOnUse" x1="54" y1="24" x2="84" y2="54"><stop offset="0" stop-color="#4FD1E8" stop-opacity="0.20"/><stop offset="1" stop-color="#4FD1E8" stop-opacity="0.40"/></linearGradient><linearGradient id="soig3b" gradientUnits="userSpaceOnUse" x1="24" y1="24" x2="84" y2="84"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.60"/><stop offset="1" stop-color="#4FD1E8" stop-opacity="0.60"/></linearGradient><linearGradient id="soig4b" gradientUnits="userSpaceOnUse" x1="37" y1="37" x2="71" y2="71"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#7FF0E0"/></linearGradient><linearGradient id="soig5b" gradientUnits="userSpaceOnUse" x1="47" y1="47" x2="61" y2="61"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B8F7EE"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#soig1b)"/><path d="M0,0h108v60c-30,-8 -60,-30 -108,-20z" fill="#FFFFFF" fill-opacity="0.04"/><path d="M54,54L54,24A30,30 0,0 1,84 54Z" fill="url(#soig2b)"/><path d="M24,54a30,30 0,1 0,60 0a30,30 0,1 0,-60 0z" fill="none" stroke="url(#soig3b)" stroke-width="3"/><path d="M37,54a17,17 0,1 0,34 0a17,17 0,1 0,-34 0z" fill="none" stroke="url(#soig4b)" stroke-width="3.4"/><path d="M47,54a7,7 0,1 0,14 0a7,7 0,1 0,-14 0z" fill="url(#soig5b)"/><path d="M69.7,42a6,6 0,1 0,12 0a6,6 0,1 0,-12 0z" fill="#4FD1E8" fill-opacity="0.20"/><path d="M72.5,42a3.2,3.2 0,1 0,6.4 0a3.2,3.2 0,1 0,-6.4 0z" fill="#7FF0E0"/></svg>
+            </div>
+            <div>
+              <h4>Sonar <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
+              <span class="byline"><span class="av">B</span>Made by Brayden</span>
+            </div>
+          </div>
+          <p class="tagline">Chats and calls, on an older phone.</p>
+          <p class="desc">The Sonar chat and calls app built for Android 7.0 and newer. Same account, same servers, with some effects and call extras reduced. Large download (about 95 MB): it carries the on-device speech and calling libraries.</p>
+          <div class="meta">
+            <span class="tag"><span class="ms">science</span>Beta</span>
+            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
+            <span class="tag"><span class="ms">sell</span>v2.6-a7</span>
+          </div>
+          <details class="feat" open>
+            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">blur_off</span><span><b>No blur or glass</b>: Sea Glass is a plain tint, backdrops use a pre-blurred copy of your photo, and sensitive images stay hidden instead of blurred.</span></li>
+              <li><span class="ms">call</span><span><b>Calls</b>: voice and video calls work, but without the system call integration (Bluetooth headset and car buttons) and without picture-in-picture.</span></li>
+              <li><span class="ms">block</span><span><b>Not available on Android 7</b>: Loop clips, the Echolocation beta and the owner backup export. Each says so instead of crashing.</span></li>
+              <li><span class="ms">notifications</span><span><b>Notifications</b>: no per-category settings (Android 7 has no notification channels), no chat bubbles and no "add widget" button (long-press your home screen).</span></li>
+              <li><span class="ms">psychology</span><span><b>Smart features</b> (sticker cut-out, face lenses, translate, text from camera) depend on Google Play services being up to date on your phone.</span></li>
+              <li><span class="ms">vibration</span><span><b>Simpler haptics</b>: one plain buzz instead of the different haptic feels.</span></li>
+            </ul></div></div>
+          </details>
+          <div class="card-actions">
+            <a class="btn dl" href="https://github.com/1tekno4884-sketch/undertow-studio/releases/download/sonar-2.6-a7/Sonar-Android7.apk" data-name="Sonar (Android 7 beta)"><span class="ms">download</span>Download APK</a>
+            <span class="size"><span class="ms">folder_zip</span>94.9 MB</span>
+          </div>
+          <details class="feat fb" data-app="Sonar (Android 7 beta)">
+            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div>
+              <form class="fb-form" novalidate>
+                <div class="fb-kinds" role="group" aria-label="Type of feedback">
+                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
+                </div>
+                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
+                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
+                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
+                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
+              </form>
+            </div></div>
+          </details>
+        </article>
+
+      </div>
+    </section>
+
     <!-- ===== Help ===== -->
     <section id="help" style="scroll-margin-top:88px">
       <div class="section-head"><div><h2>How to install</h2><p>Quick steps for each type of download.</p></div></div>
@@ -1444,6 +1586,9 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
       }else g.classList.add('hide');
     });
   })});
+
+  // #betas deep link selects the Betas tab
+  if(location.hash==='#betas'){var bc=document.querySelector('.chip[data-filter="betas"]');if(bc)bc.click()}
 
   // download feedback
   var snack=document.getElementById('snack'),snackText=document.getElementById('snackText'),timer;
