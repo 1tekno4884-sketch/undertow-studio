@@ -1470,7 +1470,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
     <!-- ===== Betas ===== -->
     <section class="group" data-cat="betas" id="betas" style="scroll-margin-top:88px">
       <div class="group-title"><span class="ic"><span class="ms fill">science</span></span><h3>Betas</h3></div>
-      <p class="group-desc"><b>Experimental Android 7 builds.</b> These are Ripple and Sonar rebuilt to run on Android 7.0 and 7.1 (the normal apps need Android 10). They have been tested on an Android 7.1 emulator, not on many real phones, and some features are reduced (blur and glass effects, call system integration, a few beta features). They install over the normal app with the same account, and the version ends in <code>-a7</code>. Please send feedback if something breaks.</p>
+      <p class="group-desc"><b>Experimental Android 7 builds.</b> These are our apps rebuilt to run on Android 7.0 and 7.1 (the normal apps need Android 10 or newer). They have been tested on an Android 7.1 emulator but not on real phones yet, so expect rough edges. Lumen and Wake are not available for Android 7.</p>
       <div class="grid">
 
         <article class="card" style="--accent:#1565ff" data-updated="2026-12-08T00:40:41-06:00">
@@ -1556,6 +1556,242 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             <span class="size"><span class="ms">folder_zip</span>95.0 MB</span>
           </div>
           <details class="feat fb" data-app="Sonar (Android 7 beta)">
+            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div>
+              <form class="fb-form" novalidate>
+                <div class="fb-kinds" role="group" aria-label="Type of feedback">
+                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
+                </div>
+                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
+                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
+                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
+                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
+              </form>
+            </div></div>
+          </details>
+        </article>
+
+        <article class="card" style="--accent:#1f5bff" data-updated="2026-12-08T00:40:41-06:00">
+          <div class="card-top">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="18 18 72 72"><defs><linearGradient id="coig1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108"><stop offset="0" stop-color="#0E1B2E"/><stop offset="1" stop-color="#06323F"/></linearGradient><radialGradient id="coig2" gradientUnits="userSpaceOnUse" cx="54" cy="54" r="32"><stop offset="0" stop-color="#4FD1E8" stop-opacity="0.20"/><stop offset="1" stop-color="#4FD1E8" stop-opacity="0.00"/></radialGradient><linearGradient id="coig3" gradientUnits="userSpaceOnUse" x1="34" y1="74" x2="74" y2="34"><stop offset="0" stop-color="#4FD1E8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#coig1)"/><path d="M54,54m-32,0a32,32 0,1 1,64 0a32,32 0,1 1,-64 0" fill="url(#coig2)"/><path d="M54,34 A20,20 0 1,0 74,54" fill="none" stroke="url(#coig3)" stroke-width="6" stroke-linecap="round"/><path d="M45,54.5 L51.5,61 L64,47.5" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M68.1,39.9m-4.2,0a4.2,4.2 0,1 1,8.4 0a4.2,4.2 0,1 1,-8.4 0" fill="#7FF0E0"/></svg>
+            </div>
+            <div>
+              <h4>Cobalt <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
+              <span class="byline"><span class="av">B</span>Made by Brayden</span>
+            </div>
+          </div>
+          <p class="tagline">Your day, on an older phone.</p>
+          <p class="desc">The Cobalt calendar, tasks, alarms and habits app built for Android 7.0 and newer. Same account and sync. Same account and servers where the app uses them.</p>
+          <div class="meta">
+            <span class="tag"><span class="ms">science</span>Beta</span>
+            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
+            <span class="tag"><span class="ms">sell</span>v1.6-a7</span>
+          </div>
+          <details class="feat" open>
+            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">notifications</span><span><b>Notifications</b>: Android 7 has no per-category notification settings, so there is one switch for the whole app.</span></li>
+              <li><span class="ms">verified</span><span><b>Everything else is the same</b>: sync, timers, planner and habits work as in Cobalt.</span></li>
+            </ul></div></div>
+          </details>
+          <div class="card-actions">
+            <a class="btn dl" href="Cobalt-Android7.apk" download="Cobalt-Android7.apk" data-name="Cobalt (Android 7 beta)"><span class="ms">download</span>Download APK</a>
+            <span class="size"><span class="ms">folder_zip</span>4.4 MB</span>
+          </div>
+          <details class="feat fb" data-app="Cobalt (Android 7 beta)">
+            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div>
+              <form class="fb-form" novalidate>
+                <div class="fb-kinds" role="group" aria-label="Type of feedback">
+                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
+                </div>
+                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
+                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
+                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
+                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
+              </form>
+            </div></div>
+          </details>
+        </article>
+
+        <article class="card" style="--accent:#18a9c4" data-updated="2026-12-08T00:40:41-06:00">
+          <div class="card-top">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="18 18 72 72"><defs><linearGradient id="tiig1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108"><stop offset="0" stop-color="#0E1B2E"/><stop offset="1" stop-color="#06323F"/></linearGradient><linearGradient id="tiig2" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="72" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#7FF0E0"/></linearGradient><linearGradient id="tiig3" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="72" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#4FD1E8"/></linearGradient><linearGradient id="tiig4" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="72" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#7FF0E0"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#tiig1)"/><path d="M36,42 L58,42 C64,42 66,38 70,38" fill="none" stroke="url(#tiig2)" stroke-width="4.5" stroke-linecap="round"/><path d="M36,54 L54,54 C62,54 63,47 72,47" fill="none" stroke="url(#tiig3)" stroke-width="4.5" stroke-linecap="round"/><path d="M36,66 L58,66 C64,66 66,70 70,70" fill="none" stroke="url(#tiig4)" stroke-width="4.5" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h4>Tide <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
+              <span class="byline"><span class="av">B</span>Made by Brayden</span>
+            </div>
+          </div>
+          <p class="tagline">A calm home screen, on an older phone.</p>
+          <p class="desc">The Tide launcher built for Android 7.0 and newer. Grid or List home, drawer, folders and widgets.</p>
+          <div class="meta">
+            <span class="tag"><span class="ms">science</span>Beta</span>
+            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
+            <span class="tag"><span class="ms">sell</span>v2.1-a7</span>
+          </div>
+          <details class="feat" open>
+            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">text_fields</span><span><b>System font only</b>: the bundled variable fonts fall back to your phone's font.</span></li>
+              <li><span class="ms">apps</span><span><b>Shortcuts</b>: no app shortcuts on Android 7.0, and other apps cannot add icons to your home screen.</span></li>
+              <li><span class="ms">palette</span><span><b>No wallpaper-colour theming</b>: choose an accent colour in Tide instead.</span></li>
+            </ul></div></div>
+          </details>
+          <div class="card-actions">
+            <a class="btn dl" href="Tide-Android7.apk" download="Tide-Android7.apk" data-name="Tide (Android 7 beta)"><span class="ms">download</span>Download APK</a>
+            <span class="size"><span class="ms">folder_zip</span>5.1 MB</span>
+          </div>
+          <details class="feat fb" data-app="Tide (Android 7 beta)">
+            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div>
+              <form class="fb-form" novalidate>
+                <div class="fb-kinds" role="group" aria-label="Type of feedback">
+                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
+                </div>
+                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
+                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
+                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
+                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
+              </form>
+            </div></div>
+          </details>
+        </article>
+
+        <article class="card" style="--accent:#2f8cff" data-updated="2026-12-08T00:40:41-06:00">
+          <div class="card-top">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="18 18 72 72"><defs><linearGradient id="swig1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108"><stop offset="0" stop-color="#0E1B2E"/><stop offset="1" stop-color="#06323F"/></linearGradient><radialGradient id="swig2" gradientUnits="userSpaceOnUse" cx="54" cy="54" r="34"><stop offset="0" stop-color="#4FD1E8" stop-opacity="0.18"/><stop offset="1" stop-color="#4FD1E8" stop-opacity="0.00"/></radialGradient><linearGradient id="swig3" gradientUnits="userSpaceOnUse" x1="28" y1="72" x2="80" y2="34"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#7FF0E0"/><stop offset="1" stop-color="#4FD1E8"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#swig1)"/><path d="M54,54m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" fill="url(#swig2)"/><path d="M28.80,49.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v5.00 a2.5,2.5 0 0 1 -5.0,0 v-5.00 a2.5,2.5 0 0 1 2.5,-2.5 z M37.20,45.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v13.00 a2.5,2.5 0 0 1 -5.0,0 v-13.00 a2.5,2.5 0 0 1 2.5,-2.5 z M45.60,39.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v25.00 a2.5,2.5 0 0 1 -5.0,0 v-25.00 a2.5,2.5 0 0 1 2.5,-2.5 z M54.00,33.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v37.00 a2.5,2.5 0 0 1 -5.0,0 v-37.00 a2.5,2.5 0 0 1 2.5,-2.5 z M62.40,37.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v29.00 a2.5,2.5 0 0 1 -5.0,0 v-29.00 a2.5,2.5 0 0 1 2.5,-2.5 z M70.80,43.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v17.00 a2.5,2.5 0 0 1 -5.0,0 v-17.00 a2.5,2.5 0 0 1 2.5,-2.5 z M79.20,48.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v7.00 a2.5,2.5 0 0 1 -5.0,0 v-7.00 a2.5,2.5 0 0 1 2.5,-2.5 z" fill="url(#swig3)"/></svg>
+            </div>
+            <div>
+              <h4>Swell <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
+              <span class="byline"><span class="av">B</span>Made by Brayden</span>
+            </div>
+          </div>
+          <p class="tagline">Your music, on an older phone.</p>
+          <p class="desc">The Swell music player built for Android 7.0 and newer. Library, queue, Now Playing and the media notification.</p>
+          <div class="meta">
+            <span class="tag"><span class="ms">science</span>Beta</span>
+            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
+            <span class="tag"><span class="ms">sell</span>v1.4-a7</span>
+          </div>
+          <details class="feat" open>
+            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">text_fields</span><span><b>System font only</b>: the bundled variable fonts fall back to your phone's font.</span></li>
+              <li><span class="ms">blur_off</span><span><b>No blur</b>: blur and Sea Glass effects need Android 12, so they appear as plain tints.</span></li>
+            </ul></div></div>
+          </details>
+          <div class="card-actions">
+            <a class="btn dl" href="Swell-Android7.apk" download="Swell-Android7.apk" data-name="Swell (Android 7 beta)"><span class="ms">download</span>Download APK</a>
+            <span class="size"><span class="ms">folder_zip</span>6.0 MB</span>
+          </div>
+          <details class="feat fb" data-app="Swell (Android 7 beta)">
+            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div>
+              <form class="fb-form" novalidate>
+                <div class="fb-kinds" role="group" aria-label="Type of feedback">
+                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
+                </div>
+                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
+                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
+                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
+                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
+              </form>
+            </div></div>
+          </details>
+        </article>
+
+        <article class="card" style="--accent:#0fa3b1" data-updated="2026-12-08T00:40:41-06:00">
+          <div class="card-top">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="18 18 72 72"><defs><linearGradient id="laig1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108"><stop offset="0" stop-color="#0E1B2E"/><stop offset="1" stop-color="#06323F"/></linearGradient><linearGradient id="laig2" gradientUnits="userSpaceOnUse" x1="34" y1="34" x2="76" y2="76"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#7FF0E0"/><stop offset="1" stop-color="#4FD1E8"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#laig1)"/><path d="M0,82 C18,76 30,88 54,82 C78,76 90,88 108,82 L108,108 L0,108 Z" fill="#4FD1E8" fill-opacity="0.08"/><path d="M0,92 C18,86 30,98 54,92 C78,86 90,98 108,92 L108,108 L0,108 Z" fill="#4FD1E8" fill-opacity="0.08"/><path d="M54,36 A18,18 0 1,1 53.99,36 Z" fill="#4FD1E8" fill-opacity="0.20"/><path d="M54,32 A22,22 0 1,1 53.99,32 Z" fill="none" stroke="url(#laig2)" stroke-width="6.5"/><path d="M49.5,45.5 L63.5,54 L49.5,62.5 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/><path d="M73,27 Q74.2,33.8 81,35 Q74.2,36.2 73,43 Q71.8,36.2 65,35 Q71.8,33.8 73,27 Z" fill="#7FF0E0"/></svg>
+            </div>
+            <div>
+              <h4>Lagoon <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
+              <span class="byline"><span class="av">B</span>Made by Brayden</span>
+            </div>
+          </div>
+          <p class="tagline">Build games, on an older phone.</p>
+          <p class="desc">The Lagoon game builder built for Android 7.0 and newer.</p>
+          <div class="meta">
+            <span class="tag"><span class="ms">science</span>Beta</span>
+            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
+            <span class="tag"><span class="ms">sell</span>v1.2-a7</span>
+          </div>
+          <details class="feat" open>
+            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">text_fields</span><span><b>System font only</b>: the bundled variable fonts fall back to your phone's font.</span></li>
+              <li><span class="ms">public</span><span><b>Games run in your phone's WebView</b>: update "Android System WebView" in the Play Store if a game looks wrong.</span></li>
+            </ul></div></div>
+          </details>
+          <div class="card-actions">
+            <a class="btn dl" href="Lagoon-Android7.apk" download="Lagoon-Android7.apk" data-name="Lagoon (Android 7 beta)"><span class="ms">download</span>Download APK</a>
+            <span class="size"><span class="ms">folder_zip</span>3.4 MB</span>
+          </div>
+          <details class="feat fb" data-app="Lagoon (Android 7 beta)">
+            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div>
+              <form class="fb-form" novalidate>
+                <div class="fb-kinds" role="group" aria-label="Type of feedback">
+                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
+                </div>
+                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
+                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
+                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
+                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
+              </form>
+            </div></div>
+          </details>
+        </article>
+
+        <article class="card" style="--accent:#1E88A8" data-updated="2026-12-08T00:40:41-06:00">
+          <div class="card-top">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 108 108"><defs><linearGradient id="rfg1" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="88" y2="108"><stop offset="0" stop-color="#0A4A5C"/><stop offset=".55" stop-color="#14869E"/><stop offset="1" stop-color="#5FD3C4"/></linearGradient></defs><rect width="108" height="108" fill="url(#rfg1)"/><path d="M0,78 C20,66 36,90 58,78 S92,66 108,76 L108,108 L0,108z" fill="#fff" fill-opacity=".13"/><path fill="#fff" d="M42,70 L42,46 C42,41 50,41 50,46 L50,70z"/><path fill="#fff" fill-opacity=".95" d="M52,70 L52,34 C52,28 62,28 62,34 L62,70z"/><path fill="#fff" fill-opacity=".9" d="M64,70 L64,48 C64,43 72,43 72,48 L72,70z"/><path fill="#fff" d="M34,72 C42,66 48,78 56,72 S70,66 78,72 L78,76 C70,70 64,82 56,76 S42,70 34,76z"/></svg>
+            </div>
+            <div>
+              <h4>Reef <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
+              <span class="byline"><span class="av">B</span>Made by Brayden</span>
+            </div>
+          </div>
+          <p class="tagline">A calm browser, on an older phone.</p>
+          <p class="desc">The Reef browser built for Android 7.0 and newer, with the same Spaces, start page, password manager and sync. Same account and servers where the app uses them.</p>
+          <div class="meta">
+            <span class="tag"><span class="ms">science</span>Beta</span>
+            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
+            <span class="tag"><span class="ms">sell</span>v1.0-a7</span>
+          </div>
+          <details class="feat" open>
+            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">animation</span><span><b>Animations reduced by default</b>: switching tabs is plain, because heavy animations can run out of memory on some Android 7 phones. You can change it in Settings.</span></li>
+              <li><span class="ms">shield</span><span><b>Depends on your WebView</b>: Safe Browsing, per-profile private tabs and automatic dark mode need an up-to-date Android System WebView.</span></li>
+            </ul></div></div>
+          </details>
+          <div class="card-actions">
+            <a class="btn dl" href="Reef-Android7.apk" download="Reef-Android7.apk" data-name="Reef (Android 7 beta)"><span class="ms">download</span>Download APK</a>
+            <span class="size"><span class="ms">folder_zip</span>3.0 MB</span>
+          </div>
+          <details class="feat fb" data-app="Reef (Android 7 beta)">
             <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
             <div class="feat-body"><div>
               <form class="fb-form" novalidate>
