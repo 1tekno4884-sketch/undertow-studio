@@ -790,7 +790,12 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
 
 </style>
 <noscript><style>.card{opacity:1!important;transform:none!important}</style></noscript>
-<style>.beta-chip{height:22px;margin-left:6px;vertical-align:middle;font-size:11px}</style>
+<style>.beta-chip{height:22px;margin-left:6px;vertical-align:middle;font-size:11px}.secret-word{cursor:text}
+.secret-box{margin-top:14px;padding:14px;border-radius:16px;background:var(--surface-3)}
+.secret-box[hidden],#secretDl[hidden]{display:none}
+.secret-box form{display:flex;gap:8px;align-items:center}
+.secret-box input{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--outline-variant);background:transparent;color:inherit;font:inherit}
+</style>
 </head>
 <body>
 
@@ -1465,6 +1470,62 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           </details>
         </article>
 
+        <!-- Keybinds (Linux) -->
+        <article class="card" style="--accent:#7c5cff" data-updated="2026-12-09T23:50:00-06:00" id="keybinds">
+          <div class="card-top">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 108 108"><defs><linearGradient id="kbg1" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="98" y2="108"><stop offset="0" stop-color="#9b7bff"/><stop offset="1" stop-color="#2b1b8a"/></linearGradient></defs><rect width="108" height="108" fill="url(#kbg1)"/><rect x="20" y="30" width="68" height="48" rx="12" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><g fill="#fff"><rect x="29" y="40" width="10" height="10" rx="3"/><rect x="44" y="40" width="10" height="10" rx="3"/><rect x="59" y="40" width="10" height="10" rx="3"/><rect x="74" y="40" width="5" height="10" rx="2.5"/><rect x="34" y="60" width="40" height="10" rx="3"/></g></svg>
+            </div>
+            <div>
+              <h4>Keybinds</h4>
+              <span class="byline"><span class="av">B</span>Made by Brayden</span>
+            </div>
+          </div>
+          <p class="tagline">Make any key do anything.</p>
+          <p class="desc">A free Linux app for Hyprland and Noctalia: press a key combo, pick what it should do, and it is bound. Run your window functions, shell commands and <span class="secret-word" id="secretWord">macros</span> from one tidy panel, and your changes are written to your config and reloaded for you. Press <b>SUPER + K</b> to open it.</p>
+          <div class="meta">
+            <span class="tag"><span class="ms">category</span>Utility</span>
+            <span class="tag"><span class="ms">computer</span>Linux (Hyprland)</span>
+            <span class="tag"><span class="ms">sell</span>v1.0</span>
+          </div>
+          <details class="feat">
+            <summary><span class="ms">auto_awesome</span>What it does<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">keyboard</span><span><b>Press to bind</b>: toggle SUPER, SHIFT, CTRL and ALT, press the key, done.</span></li>
+              <li><span class="ms">bolt</span><span><b>Window functions, macros and shell commands</b> as actions, with a test button for each.</span></li>
+              <li><span class="ms">delete</span><span><b>See and remove</b> every bind you made from the same list.</span></li>
+              <li><span class="ms">sync</span><span><b>Auto reload</b>: Hyprland reloads as soon as you bind, so it works right away.</span></li>
+            </ul></div></div>
+          </details>
+          <div class="card-actions">
+            <a class="btn dl" href="Keybinds-noctalia.tar.gz" download="Keybinds-noctalia.tar.gz" data-name="Keybinds (Linux)"><span class="ms">download</span>Linux (.tar.gz)</a>
+            <span class="size"><span class="ms">folder_zip</span>7 KB</span>
+          </div>
+          <details class="feat">
+            <summary><span class="ms">terminal</span>Install on Linux<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">tag</span><span>Needs <b>Noctalia</b> on <b>Hyprland</b> (Lua config). SHA-256 <code style="word-break:break-all">328d85c0e6b2adab30dbc01c5f0c4900b221496c4684878ac726323bbf7096dd</code>.</span></li>
+              <li><span class="ms">terminal</span><span>Install, no root needed: <code>tar xzf Keybinds-noctalia.tar.gz &amp;&amp; cd keybinds-noctalia &amp;&amp; ./install.sh</code>, then turn on <b>Keybinds</b> in Noctalia Settings → Plugins and press <b>SUPER + K</b>.</span></li>
+            </ul></div></div>
+          </details>
+          <div id="secretBox" class="secret-box" hidden>
+            <form id="secretForm" autocomplete="off">
+              <input id="secretPass" type="password" inputmode="numeric" placeholder="Password" aria-label="Password">
+              <button class="btn dl" type="submit"><span class="ms">lock_open</span>Unlock</button>
+            </form>
+            <p class="fb-note" id="secretMsg"></p>
+            <div id="secretDl" hidden>
+              <h5 style="margin:6px 0 4px;font-size:15px">MAC Switcher for Hyprland</h5>
+              <p class="fb-note" style="margin:0 0 8px">Change your network card's MAC address from a menu or the terminal. It resets when you reboot. Needs <code>ip</code>, <code>fzf</code> and <code>kitty</code> (optional: <code>ethtool</code>, <code>nmcli</code>). Only use it on networks and devices you are allowed to.</p>
+              <div class="card-actions">
+                <a class="btn dl" id="secretLink" data-href="MacSwitch-hyprland.tar.gz" download="MacSwitch-hyprland.tar.gz" data-name="MAC Switcher (Linux)"><span class="ms">download</span>Linux (.tar.gz)</a>
+                <span class="size"><span class="ms">folder_zip</span>2 KB</span>
+              </div>
+              <p class="fb-note" style="margin:6px 2px 0">Install: <code>tar xzf MacSwitch-hyprland.tar.gz &amp;&amp; cd hypr-macswitch &amp;&amp; ./install.sh</code>, then run <code>macswitch</code>. SHA-256 <code style="word-break:break-all">9f8b84f8a06158716899856bdaee0a96a0469898668aed096485aa6c9790e81c</code>.</p>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
@@ -2068,6 +2129,20 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
 
 })();
 
+</script>
+<script>
+// Hidden section: double-click the word "macros", then enter the password.
+(function(){
+  var w=document.getElementById('secretWord');if(!w)return;
+  var box=document.getElementById('secretBox'),f=document.getElementById('secretForm'),p=document.getElementById('secretPass'),
+      m=document.getElementById('secretMsg'),dl=document.getElementById('secretDl'),a=document.getElementById('secretLink'),last=0;
+  function open(){box.hidden=false;p.focus()}
+  w.addEventListener('dblclick',open);
+  w.addEventListener('touchend',function(){var n=Date.now();if(n-last<500)open();last=n});
+  f.addEventListener('submit',function(e){e.preventDefault();
+    if(p.value==='0000'){a.href=a.getAttribute('data-href');dl.hidden=false;f.hidden=true;m.textContent=''}
+    else{m.textContent='Wrong password.';p.value='';p.focus()}});
+})();
 </script>
 </body>
 </html>
