@@ -914,7 +914,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
         </article>
 
         <!-- Tide -->
-        <article class="card" style="--accent:#18a9c4" data-updated="2026-12-08T00:40:41-06:00">
+        <article class="card" style="--accent:#18a9c4" data-updated="2026-12-08T00:40:41-06:00" id="tide">
           <div class="card-top">
             <div class="app-icon" aria-hidden="true">
               <svg viewBox="18 18 72 72"><defs><linearGradient id="tiig1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108"><stop offset="0" stop-color="#0E1B2E"/><stop offset="1" stop-color="#06323F"/></linearGradient><linearGradient id="tiig2" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="72" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#7FF0E0"/></linearGradient><linearGradient id="tiig3" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="72" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#4FD1E8"/></linearGradient><linearGradient id="tiig4" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="72" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#7FF0E0"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#tiig1)"/><path d="M36,42 L58,42 C64,42 66,38 70,38" fill="none" stroke="url(#tiig2)" stroke-width="4.5" stroke-linecap="round"/><path d="M36,54 L54,54 C62,54 63,47 72,47" fill="none" stroke="url(#tiig3)" stroke-width="4.5" stroke-linecap="round"/><path d="M36,66 L58,66 C64,66 66,70 70,70" fill="none" stroke="url(#tiig4)" stroke-width="4.5" stroke-linecap="round"/></svg>
@@ -947,6 +947,23 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           <div class="card-actions">
             <a class="btn dl" href="Tide.apk" download="Tide.apk" data-name="Tide"><span class="ms">download</span>Download APK</a>
             <span class="size"><span class="ms">folder_zip</span>4.9 MB</span>
+          </div>
+          <p class="fb-note" id="tdHint" aria-live="polite" hidden></p>
+          <div id="tdBox" class="secret-box" hidden>
+            <form id="tdForm" autocomplete="off">
+              <input id="tdCode" type="password" inputmode="numeric" placeholder="Developer code" aria-label="Developer code">
+              <button class="btn dl" type="submit"><span class="ms">lock_open</span>Unlock</button>
+            </form>
+            <p class="fb-note" id="tdMsg"></p>
+            <div id="tdDl" hidden>
+              <h5 style="margin:6px 0 4px;font-size:15px">Tide Dev (developer edition)</h5>
+              <p class="fb-note" style="margin:0 0 8px">For your own phone. Installs next to Tide. With USB debugging, a small script gives it adb-level control: a custom Quick Settings layout and system colours, a Liquid Glass control center and lock screen. Your real PIN and fingerprint still unlock the phone, and one command (or the big Restore button) puts everything back.</p>
+              <div class="card-actions">
+                <a class="btn dl" id="tdApk" data-href="Tide-Dev.apk" download="Tide-Dev.apk" data-name="Tide Dev"><span class="ms">download</span>Tide Dev APK</a>
+                <a class="btn dl" id="tdTools" data-href="TideDev-tools.zip" download="TideDev-tools.zip" data-name="Tide Dev tools"><span class="ms">terminal</span>PC tools (.zip)</a>
+              </div>
+              <p class="fb-note" style="margin:6px 2px 0">Start: install the APK, plug in with USB debugging on, then run <code>adb shell sh /sdcard/Download/TideDev/start.sh</code> (Tide Dev saves the script there; the zip has it too, plus run scripts for Linux, macOS and Windows). Undo everything: <code>adb shell sh /sdcard/Download/TideDev/start.sh --restore</code>. No root needed.</p>
+            </div>
           </div>
         
           <details class="feat fb" data-app="Tide">
@@ -2143,6 +2160,33 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
   f.addEventListener('submit',function(e){e.preventDefault();
     if(p.value==='0000'){a.href=a.getAttribute('data-href');dl.hidden=false;f.hidden=true;m.textContent=''}
     else{m.textContent='Wrong password.';p.value='';p.focus()}});
+})();
+</script>
+<script>
+// Hidden Tide Dev download: tap the Tide icon 7 times (like Android's build number), then enter the developer code.
+// The code is only checked as a SHA-256 hash and the files only get an href once unlocked. This hides the box; it is not security.
+(function(){
+  var w=document.querySelector('#tide .app-icon');if(!w)return;
+  var hint=document.getElementById('tdHint'),box=document.getElementById('tdBox'),f=document.getElementById('tdForm'),
+      c=document.getElementById('tdCode'),m=document.getElementById('tdMsg'),dl=document.getElementById('tdDl'),
+      H='14fad38c258e6f73ee27ee73eecb51224bbf349ac427b0c11e8b5eb447c85ce7',n=0,t=0,ht=0;
+  function say(s){hint.textContent=s;hint.hidden=!s;clearTimeout(ht);if(s)ht=setTimeout(function(){hint.hidden=true},1800)}
+  w.style.cursor='default';
+  w.addEventListener('mousedown',function(e){if(e.detail>1)e.preventDefault()});
+  w.addEventListener('click',function(){
+    if(!box.hidden)return;
+    var now=Date.now();n=(now-t<700)?n+1:1;t=now;
+    if(n>=7){var g=getSelection();g&&g.removeAllRanges&&g.removeAllRanges();say('');box.hidden=false;c.focus();n=0}
+    else if(n>=4)say((7-n)+(7-n===1?' step':' steps')+' away from Tide Dev.');
+  });
+  function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+  f.addEventListener('submit',function(e){e.preventDefault();
+    if(!(window.crypto&&crypto.subtle)){m.textContent='Open this page over https to unlock.';return}
+    crypto.subtle.digest('SHA-256',new TextEncoder().encode('tidedev:'+c.value)).then(function(d){
+      if(hex(d)===H){dl.querySelectorAll('a[data-href]').forEach(function(a){a.href=a.getAttribute('data-href')});dl.hidden=false;f.hidden=true;m.textContent=''}
+      else{m.textContent='Wrong code.';c.value='';c.focus()}
+    });
+  });
 })();
 </script>
 </body>
