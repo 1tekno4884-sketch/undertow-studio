@@ -790,7 +790,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
 
 </style>
 <noscript><style>.card{opacity:1!important;transform:none!important}</style></noscript>
-<style>.beta-chip{height:22px;margin-left:6px;vertical-align:middle;font-size:11px}.secret-word{cursor:text;-webkit-user-select:none;user-select:none}
+<style>.beta-chip{height:22px;margin-left:6px;vertical-align:middle;font-size:11px}#keybinds .app-icon{cursor:pointer;-webkit-user-select:none;user-select:none}
 .secret-box{margin-top:14px;padding:14px;border-radius:16px;background:var(--surface-3)}
 .secret-box[hidden],#secretDl[hidden]{display:none}
 .secret-box form{display:flex;gap:8px;align-items:center}
@@ -1482,7 +1482,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </div>
           </div>
           <p class="tagline">Make any key do anything.</p>
-          <p class="desc">A free Linux app for Hyprland and Noctalia: press a key combo, pick what it should do, and it is bound. Run your window functions, shell commands and <span class="secret-word" id="secretWord">macros</span> from one tidy panel, and your changes are written to your config and reloaded for you. Press <b>SUPER + K</b> to open it.</p>
+          <p class="desc">A free Linux app for Hyprland and Noctalia: press a key combo, pick what it should do, and it is bound. Run your window functions, shell commands and macros from one tidy panel, and your changes are written to your config and reloaded for you. Press <b>SUPER + K</b> to open it.</p>
           <div class="meta">
             <span class="tag"><span class="ms">category</span>Utility</span>
             <span class="tag"><span class="ms">computer</span>Linux (Hyprland)</span>
@@ -2131,9 +2131,9 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
 
 </script>
 <script>
-// Hidden section: double-click the word "macros", then enter the password.
+// Hidden section: double-click the Keybinds icon, then enter the password.
 (function(){
-  var w=document.getElementById('secretWord');if(!w)return;
+  var w=document.querySelector('#keybinds .app-icon');if(!w)return;
   var box=document.getElementById('secretBox'),f=document.getElementById('secretForm'),p=document.getElementById('secretPass'),
       m=document.getElementById('secretMsg'),dl=document.getElementById('secretDl'),a=document.getElementById('secretLink'),last=0;
   function open(){box.hidden=false;p.focus()}
