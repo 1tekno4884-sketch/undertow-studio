@@ -792,7 +792,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
 <noscript><style>.card{opacity:1!important;transform:none!important}</style></noscript>
 <style>.beta-chip{height:22px;margin-left:6px;vertical-align:middle;font-size:11px}#keybinds .app-icon{cursor:pointer;-webkit-user-select:none;user-select:none}
 .secret-box{margin-top:14px;padding:14px;border-radius:16px;background:var(--surface-3)}
-.secret-box[hidden],#secretDl[hidden]{display:none}
+.secret-box[hidden],#secretDl[hidden],#secretForm[hidden]{display:none}
 .secret-box form{display:flex;gap:8px;align-items:center}
 .secret-box input{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--outline-variant);background:transparent;color:inherit;font:inherit}
 </style>
@@ -1471,7 +1471,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
         </article>
 
         <!-- Keybinds (Linux) -->
-        <article class="card" style="--accent:#7c5cff" data-updated="2026-12-09T23:50:00-06:00" id="keybinds">
+        <article class="card" style="--accent:#7c5cff" data-updated="2026-12-10T17:40:00-06:00" id="keybinds">
           <div class="card-top">
             <div class="app-icon" aria-hidden="true">
               <svg viewBox="0 0 108 108"><defs><linearGradient id="kbg1" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="98" y2="108"><stop offset="0" stop-color="#9b7bff"/><stop offset="1" stop-color="#2b1b8a"/></linearGradient></defs><rect width="108" height="108" fill="url(#kbg1)"/><rect x="20" y="30" width="68" height="48" rx="12" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><g fill="#fff"><rect x="29" y="40" width="10" height="10" rx="3"/><rect x="44" y="40" width="10" height="10" rx="3"/><rect x="59" y="40" width="10" height="10" rx="3"/><rect x="74" y="40" width="5" height="10" rx="2.5"/><rect x="34" y="60" width="40" height="10" rx="3"/></g></svg>
@@ -1482,10 +1482,11 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </div>
           </div>
           <p class="tagline">Make any key do anything.</p>
-          <p class="desc">A free Linux app for Hyprland and Noctalia: press a key combo, pick what it should do, and it is bound. Run your window functions, shell commands and macros from one tidy panel, and your changes are written to your config and reloaded for you. Press <b>SUPER + K</b> to open it.</p>
+          <p class="desc">A free app for Linux (Hyprland and Noctalia) and now <b>macOS</b>: press a key combo, pick what it should do, and it is bound. Run your window functions, shell commands and macros from one tidy panel, and your changes work right away. Press <b>SUPER + K</b> on Linux or <b>Option + Command + K</b> on a Mac to open it.</p>
           <div class="meta">
             <span class="tag"><span class="ms">category</span>Utility</span>
             <span class="tag"><span class="ms">computer</span>Linux (Hyprland)</span>
+            <span class="tag"><span class="ms">laptop_mac</span>macOS (Hammerspoon)</span>
             <span class="tag"><span class="ms">sell</span>v1.0</span>
           </div>
           <details class="feat">
@@ -1495,17 +1496,27 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
               <li><span class="ms">bolt</span><span><b>Window functions, macros and shell commands</b> as actions, with a test button for each.</span></li>
               <li><span class="ms">delete</span><span><b>See and remove</b> every bind you made from the same list.</span></li>
               <li><span class="ms">sync</span><span><b>Auto reload</b>: Hyprland reloads as soon as you bind, so it works right away.</span></li>
+              <li><span class="ms">laptop_mac</span><span><b>On a Mac</b>: window snapping (halves, thirds, quarters, other displays), open apps, run Shortcuts, system actions, shell commands or type text, plus a <b>cheat sheet</b> of your binds, your skhd and AeroSpace keys and common macOS shortcuts.</span></li>
             </ul></div></div>
           </details>
           <div class="card-actions">
             <a class="btn dl" href="Keybinds-noctalia.tar.gz" download="Keybinds-noctalia.tar.gz" data-name="Keybinds (Linux)"><span class="ms">download</span>Linux (.tar.gz)</a>
-            <span class="size"><span class="ms">folder_zip</span>7 KB</span>
+            <a class="btn dl" href="Keybinds-macos.zip" download="Keybinds-macos.zip" data-name="Keybinds (macOS)"><span class="ms">download</span>macOS (.zip)</a>
+            <span class="size"><span class="ms">folder_zip</span>7 KB / 19 KB</span>
           </div>
           <details class="feat">
             <summary><span class="ms">terminal</span>Install on Linux<span class="ms chev">expand_more</span></summary>
             <div class="feat-body"><div><ul>
               <li><span class="ms">tag</span><span>Needs <b>Noctalia</b> on <b>Hyprland</b> (Lua config). SHA-256 <code style="word-break:break-all">328d85c0e6b2adab30dbc01c5f0c4900b221496c4684878ac726323bbf7096dd</code>.</span></li>
               <li><span class="ms">terminal</span><span>Install, no root needed: <code>tar xzf Keybinds-noctalia.tar.gz &amp;&amp; cd keybinds-noctalia &amp;&amp; ./install.sh</code>, then turn on <b>Keybinds</b> in Noctalia Settings → Plugins and press <b>SUPER + K</b>.</span></li>
+            </ul></div></div>
+          </details>
+          <details class="feat">
+            <summary><span class="ms">laptop_mac</span>Install on macOS<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">tag</span><span>Needs macOS 12 or newer and the free <a href="https://www.hammerspoon.org" target="_blank" rel="noopener"><b>Hammerspoon</b></a> app (or <code>brew install --cask hammerspoon</code>), with Accessibility turned on for it. SHA-256 <code style="word-break:break-all">da0c625ce73040cca2fb237857ac8d70efdab557392ede32ec453f4b94415325</code>.</span></li>
+              <li><span class="ms">terminal</span><span>Unzip it and double-click <b>Install Keybinds.command</b> (the first time: right-click → Open), or run <code>cd keybinds-macos &amp;&amp; ./install.sh</code>. Then press <b>Option + Command + K</b> or click the keyboard icon in the menu bar.</span></li>
+              <li><span class="ms">info</span><span>New: built and tested on Linux with a stand-in for Hammerspoon, but not on a real Mac yet. Tell us how it goes with Send feedback.</span></li>
             </ul></div></div>
           </details>
           <div id="secretBox" class="secret-box" hidden>
@@ -1515,13 +1526,19 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </form>
             <p class="fb-note" id="secretMsg"></p>
             <div id="secretDl" hidden>
-              <h5 style="margin:6px 0 4px;font-size:15px">MAC Switcher for Hyprland</h5>
-              <p class="fb-note" style="margin:0 0 8px">Change your network card's MAC address from a menu or the terminal. It resets when you reboot. Needs <code>ip</code>, <code>fzf</code> and <code>kitty</code> (optional: <code>ethtool</code>, <code>nmcli</code>). Only use it on networks and devices you are allowed to.</p>
+              <h5 style="margin:6px 0 4px;font-size:15px">MAC Switcher 2.0</h5>
+              <p class="fb-note" style="margin:0 0 8px">Pick a network and choose which MAC address your computer uses on it: random every time, one fake MAC kept for that network, a MAC you type, or your real one. A notification tells you whether the MAC really changed. Now a proper app for <b>Linux, macOS and Windows</b>. Only use it on networks and devices you are allowed to.</p>
               <div class="card-actions">
-                <a class="btn dl" id="secretLink" data-href="MacSwitch-hyprland.tar.gz" download="MacSwitch-hyprland.tar.gz" data-name="MAC Switcher (Linux)"><span class="ms">download</span>Linux (.tar.gz)</a>
-                <span class="size"><span class="ms">folder_zip</span>2 KB</span>
+                <a class="btn dl" id="secretLink" data-href="MacSwitch-linux.tar.gz" download="MacSwitch-linux.tar.gz" data-name="MAC Switcher (Linux)"><span class="ms">download</span>Linux (.tar.gz)</a>
+                <a class="btn dl" data-href="MacSwitch-macos.zip" download="MacSwitch-macos.zip" data-name="MAC Switcher (macOS)"><span class="ms">download</span>macOS (.zip)</a>
+                <a class="btn dl" data-href="MacSwitch-windows.zip" download="MacSwitch-windows.zip" data-name="MAC Switcher (Windows)"><span class="ms">download</span>Windows (.zip)</a>
+                <span class="size"><span class="ms">folder_zip</span>about 40 KB each</span>
               </div>
-              <p class="fb-note" style="margin:6px 2px 0">Install: <code>tar xzf MacSwitch-hyprland.tar.gz &amp;&amp; cd hypr-macswitch &amp;&amp; ./install.sh</code>, then run <code>macswitch</code>. SHA-256 <code style="word-break:break-all">9f8b84f8a06158716899856bdaee0a96a0469898668aed096485aa6c9790e81c</code>.</p>
+              <p class="fb-note" style="margin:8px 2px 0"><b>All:</b> needs Python 3.8 or newer with Tkinter (the python.org installers for macOS and Windows include it).</p>
+              <p class="fb-note" style="margin:6px 2px 0"><b>Linux:</b> <code>tar xzf MacSwitch-linux.tar.gz &amp;&amp; cd macswitch-linux &amp;&amp; ./install.sh</code>, then open MAC Switcher from your app menu or run <code>macswitch</code>. Needs NetworkManager for per-network rules and the Tk package (Arch: <code>sudo pacman -S tk</code>, Ubuntu: <code>sudo apt install python3-tk</code>). SHA-256 <code style="word-break:break-all">4e2ffab4b3c9543ce2772dfed98bdce834b45fc99d89d751f9ac1aaf88a584ec</code>.</p>
+              <p class="fb-note" style="margin:6px 2px 0"><b>macOS:</b> unzip, then double-click <b>MAC Switcher.command</b> (the first time: right-click → Open). Asks for your admin password to change the MAC. Many Apple Silicon Macs ignore MAC changes on Wi-Fi; the app checks and tells you, and the README explains the built-in Private Wi-Fi address option. Not tested on a real Mac yet. SHA-256 <code style="word-break:break-all">e0b6a4d1c0b7da2d21a1153e9862957557918088f7c226cfe4bece7dff494293</code>.</p>
+              <p class="fb-note" style="margin:6px 2px 0"><b>Windows 10/11:</b> extract the zip, then double-click <b>MAC Switcher.bat</b>. Shows a UAC prompt to make changes. Wi-Fi random modes use Windows' own per-network random hardware address setting; some Wi-Fi drivers ignore a typed MAC. Not tested on a real PC yet. SHA-256 <code style="word-break:break-all">70c5cc9ad10049bad72cdbce3fe4f3b96afc884ec95427ef4a667900501279f5</code>.</p>
+              <p class="fb-note" style="margin:6px 2px 0">Older: <a class="dl" data-href="archive/MacSwitch-hyprland-1.0.tar.gz" download="MacSwitch-hyprland-1.0.tar.gz" data-name="MAC Switcher 1.0 (Hyprland)">v1.0, the fzf terminal version for Hyprland</a> (2 KB, SHA-256 <code style="word-break:break-all">9f8b84f8a06158716899856bdaee0a96a0469898668aed096485aa6c9790e81c</code>).</p>
             </div>
           </div>
         </article>
@@ -2135,13 +2152,13 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
 (function(){
   var w=document.querySelector('#keybinds .app-icon');if(!w)return;
   var box=document.getElementById('secretBox'),f=document.getElementById('secretForm'),p=document.getElementById('secretPass'),
-      m=document.getElementById('secretMsg'),dl=document.getElementById('secretDl'),a=document.getElementById('secretLink'),last=0;
+      m=document.getElementById('secretMsg'),dl=document.getElementById('secretDl'),last=0;
   function open(){box.hidden=false;p.focus()}
   w.addEventListener('mousedown',function(e){if(e.detail>1)e.preventDefault()});
   w.addEventListener('dblclick',function(){var g=getSelection();g&&g.removeAllRanges&&g.removeAllRanges();open()});
   w.addEventListener('touchend',function(){var n=Date.now();if(n-last<500)open();last=n});
   f.addEventListener('submit',function(e){e.preventDefault();
-    if(p.value==='0000'){a.href=a.getAttribute('data-href');dl.hidden=false;f.hidden=true;m.textContent=''}
+    if(p.value==='0000'){dl.querySelectorAll('a[data-href]').forEach(function(a){a.href=a.getAttribute('data-href')});dl.hidden=false;f.hidden=true;m.textContent=''}
     else{m.textContent='Wrong password.';p.value='';p.focus()}});
 })();
 </script>
