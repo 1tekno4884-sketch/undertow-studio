@@ -790,7 +790,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
 
 </style>
 <noscript><style>.card{opacity:1!important;transform:none!important}</style></noscript>
-<style>.beta-chip{height:22px;margin-left:6px;vertical-align:middle;font-size:11px}.secret-word{cursor:text}
+<style>.beta-chip{height:22px;margin-left:6px;vertical-align:middle;font-size:11px}.secret-word{cursor:text;-webkit-user-select:none;user-select:none}
 .secret-box{margin-top:14px;padding:14px;border-radius:16px;background:var(--surface-3)}
 .secret-box[hidden],#secretDl[hidden]{display:none}
 .secret-box form{display:flex;gap:8px;align-items:center}
@@ -2137,7 +2137,8 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
   var box=document.getElementById('secretBox'),f=document.getElementById('secretForm'),p=document.getElementById('secretPass'),
       m=document.getElementById('secretMsg'),dl=document.getElementById('secretDl'),a=document.getElementById('secretLink'),last=0;
   function open(){box.hidden=false;p.focus()}
-  w.addEventListener('dblclick',open);
+  w.addEventListener('mousedown',function(e){if(e.detail>1)e.preventDefault()});
+  w.addEventListener('dblclick',function(){var g=getSelection();g&&g.removeAllRanges&&g.removeAllRanges();open()});
   w.addEventListener('touchend',function(){var n=Date.now();if(n-last<500)open();last=n});
   f.addEventListener('submit',function(e){e.preventDefault();
     if(p.value==='0000'){a.href=a.getAttribute('data-href');dl.hidden=false;f.hidden=true;m.textContent=''}
