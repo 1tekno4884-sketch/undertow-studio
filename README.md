@@ -18,3 +18,8 @@ Static website files. Made by Brayden.
   (macOS native app; built by GitHub Actions in the private repo `keybinds-mac`, `gh run download`); MAC Switcher in
   `~/Projects/MacSwitch` (`python3 build.py` builds the Linux tarball; the .dmg and .exe come from GitHub Actions in
   the private repo `macswitch`). The Mac and Windows builds are unsigned (ad-hoc signed on macOS, not notarized).
+
+## Size limit (GitHub Pages: 1 GB)
+The published site must stay under 1 GB. Large old APKs live as assets of the GitHub release `archive-apks`
+(uploaded server-side by `.github/workflows/archive-to-release.yml`: edit the file list, run it with `gh workflow run`,
+then `git rm` the files and point archive.html at `releases/download/archive-apks/<file>`). Big current APKs (Sonar, Reef) are release assets too.
