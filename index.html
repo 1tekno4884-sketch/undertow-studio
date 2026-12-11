@@ -843,11 +843,15 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
         <h2>Downloads</h2>
         <p>Pick a category, or scroll through everything.</p>
       </div>
-      <div class="chips" role="group" aria-label="Filter by category">
-        <button class="chip" data-filter="all" aria-pressed="true"><span class="ms">check</span>All</button>
-        <button class="chip" data-filter="android" aria-pressed="false"><span class="ms">check</span>Android apps</button>
-        <button class="chip" data-filter="os" aria-pressed="false"><span class="ms">check</span>Operating systems</button>
-        <button class="chip" data-filter="betas" aria-pressed="false"><span class="ms">check</span>Betas</button>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px">
+        <button class="btn dl" id="dlAllBtn" type="button" title="Downloads every main Android app, one file at a time"><span class="ms">download_for_offline</span>Download all apps</button>
+        <div class="chips" role="group" aria-label="Filter by category">
+          <button class="chip" data-filter="all" aria-pressed="true"><span class="ms">check</span>All</button>
+          <button class="chip" data-filter="android" aria-pressed="false"><span class="ms">check</span>Android apps</button>
+          <button class="chip" data-filter="os" aria-pressed="false"><span class="ms">check</span>Operating systems</button>
+          <button class="chip" data-filter="pc" aria-pressed="false"><span class="ms">check</span>PC apps</button>
+          <button class="chip" data-filter="betas" aria-pressed="false"><span class="ms">check</span>Betas</button>
+        </div>
       </div>
     </div>
 
@@ -1488,6 +1492,15 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           </details>
         </article>
 
+      </div>
+    </section>
+
+    <!-- ===== PC apps ===== -->
+    <section class="group" data-cat="pc" id="pc-apps" style="scroll-margin-top:88px">
+      <div class="group-title"><span class="ic"><span class="ms fill">desktop_windows</span></span><h3>PC apps</h3></div>
+      <p class="group-desc">Small utilities for your computer: Linux, macOS and Windows.</p>
+      <div class="grid">
+
         <!-- Keybinds (Linux) -->
         <article class="card" style="--accent:#7c5cff" data-updated="2026-12-10T21:00:00-06:00" id="keybinds">
           <div class="card-top">
@@ -1568,8 +1581,99 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
     <!-- ===== Betas ===== -->
     <section class="group" data-cat="betas" id="betas" style="scroll-margin-top:88px">
       <div class="group-title"><span class="ic"><span class="ms fill">science</span></span><h3>Betas</h3></div>
-      <p class="group-desc"><b>Experimental Android 7 builds.</b> These are our apps rebuilt to run on Android 7.0 and 7.1 (the normal apps need Android 10 or newer). They have been tested on an Android 7.1 emulator but not on real phones yet, so expect rough edges. Lumen and Wake are not available for Android 7.</p>
+      <p class="group-desc">Early apps, and our usual apps rebuilt for Android 7.0/7.1 (the normal apps need Android 10 or newer). These have been tested on an emulator but not on real phones yet, so expect rough edges. Lumen and Wake are not available for Android 7.</p>
       <div class="grid">
+
+        <!-- Shoal (beta, regular) -->
+        <article class="card" style="--accent:#4FC3F7" data-updated="2026-12-11T17:00:00-06:00">
+          <div class="card-top">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 108 108"><defs><linearGradient id="shg1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108"><stop offset="0" stop-color="#4FC3F7"/><stop offset="1" stop-color="#06323F"/></linearGradient></defs><rect width="108" height="108" fill="url(#shg1)"/><path d="M14 58 Q32 42 50 58 T86 58" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="6" stroke-linecap="round"/><path d="M14 74 Q32 58 50 74 T86 74" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/><path d="M14 42 Q32 26 50 42 T86 42" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h4>Shoal <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
+              <span class="byline"><span class="av">B</span>Made by Brayden</span>
+            </div>
+          </div>
+          <p class="tagline">A new minimalist launcher.</p>
+          <p class="desc">A clean, fast home screen and app drawer: search apps instantly, long-press to pin your favourites to the dock, and a one-tap button to make it your home screen. A Glass style you can turn on, off by default to keep things smooth on every phone.</p>
+          <div class="meta">
+            <span class="tag"><span class="ms">science</span>Beta</span>
+            <span class="tag"><span class="ms">android</span>Android 10+</span>
+            <span class="tag"><span class="ms">sell</span>v1.0</span>
+          </div>
+          <details class="feat">
+            <summary><span class="ms">auto_awesome</span>What it does<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">apps</span><span><b>App drawer with search</b>: every app, type to filter instantly.</span></li>
+              <li><span class="ms">push_pin</span><span><b>Pin to dock</b>: long-press any app in the drawer to pin or unpin it.</span></li>
+              <li><span class="ms">home</span><span><b>One-tap default</b>: a button in Settings to make Shoal your home screen.</span></li>
+              <li><span class="ms">blur_on</span><span><b>Glass style</b>: optional, more see-through dock and drawer panels. Never blurs the icons or text themselves, so it's always legible and light on battery.</span></li>
+            </ul></div></div>
+          </details>
+          <div class="card-actions">
+            <a class="btn dl" href="Shoal.apk" download="Shoal.apk" data-name="Shoal"><span class="ms">download</span>Download APK</a>
+            <span class="size"><span class="ms">folder_zip</span>2.3 MB</span>
+          </div>
+          <details class="feat fb" data-app="Shoal">
+            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div>
+              <form class="fb-form" novalidate>
+                <div class="fb-kinds" role="group" aria-label="Type of feedback">
+                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
+                </div>
+                <textarea name="msg" placeholder="What happened, or what would you like to see in Shoal?" aria-label="Your message"></textarea>
+                <input name="device" placeholder="Your device (optional, e.g. Pixel 10 Pro)" aria-label="Your device">
+                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
+                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
+              </form>
+            </div></div>
+          </details>
+        </article>
+
+        <!-- Shoal (beta, Android 8) -->
+        <article class="card" style="--accent:#4FC3F7" data-updated="2026-12-11T17:00:00-06:00">
+          <div class="card-top">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 108 108"><defs><linearGradient id="shg2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108"><stop offset="0" stop-color="#4FC3F7"/><stop offset="1" stop-color="#06323F"/></linearGradient></defs><rect width="108" height="108" fill="url(#shg2)"/><path d="M14 58 Q32 42 50 58 T86 58" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="6" stroke-linecap="round"/><path d="M14 74 Q32 58 50 74 T86 74" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/><path d="M14 42 Q32 26 50 42 T86 42" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h4>Shoal <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
+              <span class="byline"><span class="av">B</span>Made by Brayden</span>
+            </div>
+          </div>
+          <p class="tagline">Shoal, built for Android 8.</p>
+          <p class="desc">The same launcher as the regular Shoal beta above, built down to Android 8.0 so older phones can use it too.</p>
+          <div class="meta">
+            <span class="tag"><span class="ms">science</span>Beta</span>
+            <span class="tag"><span class="ms">android</span>Android 8.0+</span>
+            <span class="tag"><span class="ms">sell</span>v1.0-a8</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn dl" href="Shoal-Android8.apk" download="Shoal-Android8.apk" data-name="Shoal (Android 8 beta)"><span class="ms">download</span>Download APK</a>
+            <span class="size"><span class="ms">folder_zip</span>1.2 MB</span>
+          </div>
+          <details class="feat fb" data-app="Shoal (Android 8 beta)">
+            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div>
+              <form class="fb-form" novalidate>
+                <div class="fb-kinds" role="group" aria-label="Type of feedback">
+                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
+                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
+                </div>
+                <textarea name="msg" placeholder="What happened on your Android 8 phone?" aria-label="Your message"></textarea>
+                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S8, Android 8.0)" aria-label="Your device">
+                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
+                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
+              </form>
+            </div></div>
+          </details>
+        </article>
 
         <article class="card" style="--accent:#1565ff" data-updated="2026-12-10T19:27:49-06:00">
           <div class="card-top">
@@ -2005,6 +2109,20 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
   }else items.forEach(function(i){i.classList.add('in')});
 
   // category filter
+  // download all (main Android apps, one at a time so the browser doesn't block them)
+  (function(){var btn=document.getElementById('dlAllBtn');if(!btn)return;
+    btn.addEventListener('click',function(){
+      var links=[].slice.call(document.querySelectorAll('.group[data-cat="android"] > .grid > article.card > .card-actions > a.btn.dl'));
+      if(!links.length)return;
+      btn.disabled=true;var i=0,orig=btn.innerHTML;
+      (function next(){
+        if(i>=links.length){btn.innerHTML=orig;btn.disabled=false;return}
+        btn.innerHTML='<span class="ms">download_for_offline</span>Downloading '+(i+1)+' of '+links.length+'…';
+        links[i].click();i++;setTimeout(next,700);
+      })();
+    });
+  })();
+
   var chips=[].slice.call(document.querySelectorAll('.chip')),groups=[].slice.call(document.querySelectorAll('.group'));
   chips.forEach(function(c){c.addEventListener('click',function(){
     var f=c.dataset.filter;
