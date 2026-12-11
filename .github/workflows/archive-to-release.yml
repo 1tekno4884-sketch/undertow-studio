@@ -1,0 +1,16 @@
+name: Move big archive APKs to a release
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload to release "archive-apks"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view archive-apks >/dev/null 2>&1 || gh release create archive-apks --title "Archive: older app versions" --notes "Older Undertow Studio app versions, linked from archive.html. Made by Brayden." --latest=false
+          gh release upload archive-apks --clobber archive/Sonar-1.0.apk archive/Wake-1.3.apk archive/Wake-1.4.apk archive/Wake-1.5.apk archive/Wake-1.6.apk archive/Wake-1.7.apk archive/Wake-1.8.apk
+          gh release view archive-apks --json assets -q '.assets[] | "\(.name) \(.size)"'
