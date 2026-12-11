@@ -1489,7 +1489,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
         </article>
 
         <!-- Keybinds (Linux) -->
-        <article class="card" style="--accent:#7c5cff" data-updated="2026-12-10T17:40:00-06:00" id="keybinds">
+        <article class="card" style="--accent:#7c5cff" data-updated="2026-12-10T21:00:00-06:00" id="keybinds">
           <div class="card-top">
             <div class="app-icon" aria-hidden="true">
               <svg viewBox="0 0 108 108"><defs><linearGradient id="kbg1" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="98" y2="108"><stop offset="0" stop-color="#9b7bff"/><stop offset="1" stop-color="#2b1b8a"/></linearGradient></defs><rect width="108" height="108" fill="url(#kbg1)"/><rect x="20" y="30" width="68" height="48" rx="12" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><g fill="#fff"><rect x="29" y="40" width="10" height="10" rx="3"/><rect x="44" y="40" width="10" height="10" rx="3"/><rect x="59" y="40" width="10" height="10" rx="3"/><rect x="74" y="40" width="5" height="10" rx="2.5"/><rect x="34" y="60" width="40" height="10" rx="3"/></g></svg>
@@ -1500,12 +1500,12 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </div>
           </div>
           <p class="tagline">Make any key do anything.</p>
-          <p class="desc">A free app for Linux (Hyprland and Noctalia) and now <b>macOS</b>: press a key combo, pick what it should do, and it is bound. Run your window functions, shell commands and macros from one tidy panel, and your changes work right away. Press <b>SUPER + K</b> on Linux or <b>Option + Command + K</b> on a Mac to open it.</p>
+          <p class="desc">A free app for Linux (Hyprland and Noctalia) and <b>macOS</b>, now a real Mac app that lives in your menu bar: press a key combo, pick what it should do, and it is bound. Run your window functions, shell commands and macros from one tidy panel, and your changes work right away. Press <b>SUPER + K</b> on Linux or <b>Option + Command + K</b> on a Mac to open it.</p>
           <div class="meta">
             <span class="tag"><span class="ms">category</span>Utility</span>
             <span class="tag"><span class="ms">computer</span>Linux (Hyprland)</span>
-            <span class="tag"><span class="ms">laptop_mac</span>macOS (Hammerspoon)</span>
-            <span class="tag"><span class="ms">sell</span>v1.0</span>
+            <span class="tag"><span class="ms">laptop_mac</span>macOS 12+ app</span>
+            <span class="tag"><span class="ms">sell</span>v1.0 / Mac v1.1</span>
           </div>
           <details class="feat">
             <summary><span class="ms">auto_awesome</span>What it does<span class="ms chev">expand_more</span></summary>
@@ -1519,8 +1519,8 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           </details>
           <div class="card-actions">
             <a class="btn dl" href="Keybinds-noctalia.tar.gz" download="Keybinds-noctalia.tar.gz" data-name="Keybinds (Linux)"><span class="ms">download</span>Linux (.tar.gz)</a>
-            <a class="btn dl" href="Keybinds-macos.zip" download="Keybinds-macos.zip" data-name="Keybinds (macOS)"><span class="ms">download</span>macOS (.zip)</a>
-            <span class="size"><span class="ms">folder_zip</span>7 KB / 19 KB</span>
+            <a class="btn dl" href="Keybinds-macos.dmg" download="Keybinds-macos.dmg" data-name="Keybinds (macOS)"><span class="ms">download</span>macOS (.dmg)</a>
+            <span class="size"><span class="ms">folder_zip</span>7 KB / 477 KB</span>
           </div>
           <details class="feat">
             <summary><span class="ms">terminal</span>Install on Linux<span class="ms chev">expand_more</span></summary>
@@ -1532,9 +1532,10 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           <details class="feat">
             <summary><span class="ms">laptop_mac</span>Install on macOS<span class="ms chev">expand_more</span></summary>
             <div class="feat-body"><div><ul>
-              <li><span class="ms">tag</span><span>Needs macOS 12 or newer and the free <a href="https://www.hammerspoon.org" target="_blank" rel="noopener"><b>Hammerspoon</b></a> app (or <code>brew install --cask hammerspoon</code>), with Accessibility turned on for it. SHA-256 <code style="word-break:break-all">da0c625ce73040cca2fb237857ac8d70efdab557392ede32ec453f4b94415325</code>.</span></li>
-              <li><span class="ms">terminal</span><span>Unzip it and double-click <b>Install Keybinds.command</b> (the first time: right-click → Open), or run <code>cd keybinds-macos &amp;&amp; ./install.sh</code>. Then press <b>Option + Command + K</b> or click the keyboard icon in the menu bar.</span></li>
-              <li><span class="ms">info</span><span>New: built and tested on Linux with a stand-in for Hammerspoon, but not on a real Mac yet. Tell us how it goes with Send feedback.</span></li>
+              <li><span class="ms">tag</span><span>A native app for macOS 12 or newer, Apple Silicon and Intel. Nothing else to install (no Hammerspoon any more). SHA-256 <code style="word-break:break-all">14e34fb5d6e2757972bb07441a7479caa3dfe470d8a1b1af3daa05b1ccc30da3</code>.</span></li>
+              <li><span class="ms">install_desktop</span><span>Open the .dmg and drag <b>Keybinds</b> to Applications, then open it. It isn't notarized by Apple (no paid developer account), so the first time macOS blocks it: on macOS 15 and newer go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>; on macOS 14 and older right-click the app → <b>Open</b> → <b>Open</b>.</span></li>
+              <li><span class="ms">accessibility_new</span><span>Allow it in <b>Privacy &amp; Security → Accessibility</b> when it asks (needed to move windows, type text and catch any combo). Then press <b>Option + Command + K</b> or click the keyboard icon in the menu bar; right-click that icon for Open at Login. Binds from the Hammerspoon version are copied over.</span></li>
+              <li><span class="ms">info</span><span>New: built and started on a Mac server, but not used on a real Mac yet. Tell us how it goes with Send feedback. The old Hammerspoon version is in the <a href="archive.html">archive</a>.</span></li>
             </ul></div></div>
           </details>
           <div id="secretBox" class="secret-box" hidden>
@@ -1545,18 +1546,18 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             <p class="fb-note" id="secretMsg"></p>
             <div id="secretDl" hidden>
               <h5 style="margin:6px 0 4px;font-size:15px">MAC Switcher 2.0</h5>
-              <p class="fb-note" style="margin:0 0 8px">Pick a network and choose which MAC address your computer uses on it: random every time, one fake MAC kept for that network, a MAC you type, or your real one. A notification tells you whether the MAC really changed. Now a proper app for <b>Linux, macOS and Windows</b>. Only use it on networks and devices you are allowed to.</p>
+              <p class="fb-note" style="margin:0 0 8px">Pick a network and choose which MAC address your computer uses on it: random every time, one fake MAC kept for that network, a MAC you type, or your real one. A notification tells you whether the MAC really changed. Now a proper app for <b>Linux, macOS and Windows</b>: a real Mac app and a real Windows .exe, no Python to install. Only use it on networks and devices you are allowed to.</p>
               <div class="card-actions">
                 <a class="btn dl" id="secretLink" data-href="MacSwitch-linux.tar.gz" download="MacSwitch-linux.tar.gz" data-name="MAC Switcher (Linux)"><span class="ms">download</span>Linux (.tar.gz)</a>
-                <a class="btn dl" data-href="MacSwitch-macos.zip" download="MacSwitch-macos.zip" data-name="MAC Switcher (macOS)"><span class="ms">download</span>macOS (.zip)</a>
-                <a class="btn dl" data-href="MacSwitch-windows.zip" download="MacSwitch-windows.zip" data-name="MAC Switcher (Windows)"><span class="ms">download</span>Windows (.zip)</a>
-                <span class="size"><span class="ms">folder_zip</span>about 40 KB each</span>
+                <a class="btn dl" data-href="MacSwitch-macos.dmg" download="MacSwitch-macos.dmg" data-name="MAC Switcher (macOS)"><span class="ms">download</span>macOS (.dmg)</a>
+                <a class="btn dl" data-href="MacSwitch-windows.exe" download="MacSwitch-windows.exe" data-name="MAC Switcher (Windows)"><span class="ms">download</span>Windows (.exe)</a>
+                <span class="size"><span class="ms">folder_zip</span>37 KB / 20 MB / 11.7 MB</span>
               </div>
-              <p class="fb-note" style="margin:8px 2px 0"><b>All:</b> needs Python 3.8 or newer with Tkinter (the python.org installers for macOS and Windows include it).</p>
-              <p class="fb-note" style="margin:6px 2px 0"><b>Linux:</b> <code>tar xzf MacSwitch-linux.tar.gz &amp;&amp; cd macswitch-linux &amp;&amp; ./install.sh</code>, then open MAC Switcher from your app menu or run <code>macswitch</code>. Needs NetworkManager for per-network rules and the Tk package (Arch: <code>sudo pacman -S tk</code>, Ubuntu: <code>sudo apt install python3-tk</code>). SHA-256 <code style="word-break:break-all">4e2ffab4b3c9543ce2772dfed98bdce834b45fc99d89d751f9ac1aaf88a584ec</code>.</p>
-              <p class="fb-note" style="margin:6px 2px 0"><b>macOS:</b> unzip, then double-click <b>MAC Switcher.command</b> (the first time: right-click → Open). Asks for your admin password to change the MAC. Many Apple Silicon Macs ignore MAC changes on Wi-Fi; the app checks and tells you, and the README explains the built-in Private Wi-Fi address option. Not tested on a real Mac yet. SHA-256 <code style="word-break:break-all">e0b6a4d1c0b7da2d21a1153e9862957557918088f7c226cfe4bece7dff494293</code>.</p>
-              <p class="fb-note" style="margin:6px 2px 0"><b>Windows 10/11:</b> extract the zip, then double-click <b>MAC Switcher.bat</b>. Shows a UAC prompt to make changes. Wi-Fi random modes use Windows' own per-network random hardware address setting; some Wi-Fi drivers ignore a typed MAC. Not tested on a real PC yet. SHA-256 <code style="word-break:break-all">70c5cc9ad10049bad72cdbce3fe4f3b96afc884ec95427ef4a667900501279f5</code>.</p>
-              <p class="fb-note" style="margin:6px 2px 0">Older: <a class="dl" data-href="archive/MacSwitch-hyprland-1.0.tar.gz" download="MacSwitch-hyprland-1.0.tar.gz" data-name="MAC Switcher 1.0 (Hyprland)">v1.0, the fzf terminal version for Hyprland</a> (2 KB, SHA-256 <code style="word-break:break-all">9f8b84f8a06158716899856bdaee0a96a0469898668aed096485aa6c9790e81c</code>).</p>
+              <p class="fb-note" style="margin:8px 2px 0"><b>Not signed with a paid certificate</b> (no Apple Developer ID or Windows code-signing certificate), so the first start needs one extra click, shown below. The Mac app is ad-hoc signed but not notarized by Apple.</p>
+              <p class="fb-note" style="margin:6px 2px 0"><b>Linux:</b> <code>tar xzf MacSwitch-linux.tar.gz &amp;&amp; cd macswitch-linux &amp;&amp; ./install.sh</code>, then open MAC Switcher from your app menu or run <code>macswitch</code>. Needs Python 3.8+, NetworkManager for per-network rules and the Tk package (Arch: <code>sudo pacman -S tk</code>, Ubuntu: <code>sudo apt install python3-tk</code>). SHA-256 <code style="word-break:break-all">4e2ffab4b3c9543ce2772dfed98bdce834b45fc99d89d751f9ac1aaf88a584ec</code>.</p>
+              <p class="fb-note" style="margin:6px 2px 0"><b>macOS 11+ (Apple Silicon and Intel):</b> open the .dmg and drag <b>MAC Switcher</b> to Applications, then open it. The first time macOS blocks it because it isn't notarized: on macOS 15 and newer go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>; on macOS 14 and older right-click the app → <b>Open</b> → <b>Open</b>. Asks for your admin password to change the MAC. Many Apple Silicon Macs ignore MAC changes on Wi-Fi; the app checks and tells you, and the Read Me in the .dmg explains the built-in Private Wi-Fi address option. Not tried on a real Mac yet. SHA-256 <code style="word-break:break-all">03c2dd71827c2456cfd0ef791a853ad7067b9241aae8f138b4de3c4d6aa69a94</code>.</p>
+              <p class="fb-note" style="margin:6px 2px 0"><b>Windows 10/11 (64-bit):</b> one standalone program, nothing to install. Put <b>MacSwitch-windows.exe</b> in a folder where it can stay and double-click it. If SmartScreen says "Windows protected your PC", click <b>More info</b> → <b>Run anyway</b> (it isn't code-signed). Shows a UAC prompt when it changes a MAC. Wi-Fi random modes use Windows' own per-network random hardware address setting; some Wi-Fi drivers ignore a typed MAC. Not tried on a real PC yet. SHA-256 <code style="word-break:break-all">8865d154c56f586ed384f8a7f6866f7c1af5e750f539f3493e0593b8abc54f4a</code>.</p>
+              <p class="fb-note" style="margin:6px 2px 0">Older: <a class="dl" data-href="archive/MacSwitch-hyprland-1.0.tar.gz" download="MacSwitch-hyprland-1.0.tar.gz" data-name="MAC Switcher 1.0 (Hyprland)">v1.0, the fzf terminal version for Hyprland</a> (2 KB, SHA-256 <code style="word-break:break-all">9f8b84f8a06158716899856bdaee0a96a0469898668aed096485aa6c9790e81c</code>). The 2.0 Python-script zips that need Python installed: <a class="dl" data-href="archive/MacSwitch-macos-2.0-python.zip" download="MacSwitch-macos-2.0-python.zip" data-name="MAC Switcher 2.0 Python (macOS)">macOS</a> (42 KB, SHA-256 <code style="word-break:break-all">e0b6a4d1c0b7da2d21a1153e9862957557918088f7c226cfe4bece7dff494293</code>), <a class="dl" data-href="archive/MacSwitch-windows-2.0-python.zip" download="MacSwitch-windows-2.0-python.zip" data-name="MAC Switcher 2.0 Python (Windows)">Windows</a> (41 KB, SHA-256 <code style="word-break:break-all">70c5cc9ad10049bad72cdbce3fe4f3b96afc884ec95427ef4a667900501279f5</code>).</p>
             </div>
           </div>
         </article>
