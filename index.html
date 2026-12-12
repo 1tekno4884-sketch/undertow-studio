@@ -415,6 +415,9 @@ main{padding:56px 0 40px}
 .section-head h2{font-size:clamp(28px,4vw,36px);letter-spacing:-.6px;font-weight:700}
 .section-head p{color:var(--on-surface-variant);margin-top:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.dl-menu-item{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:8px;border:none;background:transparent;color:var(--on-surface);
+  font:inherit;font-size:14px;cursor:pointer;transition:background-color .15s}
+.dl-menu-item:hover,.dl-menu-item:focus-visible{background:color-mix(in srgb,var(--primary) 12%,transparent)}
 .chip{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:10px;
   border:1px solid var(--outline-variant);background:transparent;color:var(--on-surface-variant);font:inherit;font-size:14px;font-weight:550;cursor:pointer;
   transition:all .3s var(--ease)}
@@ -844,7 +847,14 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
         <p>Pick a category, or scroll through everything.</p>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px">
-        <button class="btn dl" id="dlAllBtn" type="button" title="Downloads every main Android app, one file at a time"><span class="ms">download_for_offline</span>Download all apps</button>
+        <div style="position:relative">
+          <button class="btn dl" id="dlAllBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="ms">download_for_offline</span>Download all<span class="ms" style="margin-left:2px">arrow_drop_down</span></button>
+          <div id="dlAllMenu" role="menu" hidden style="position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--surface-2);border-radius:12px;box-shadow:var(--shadow-hi);padding:6px;min-width:230px">
+            <button class="dl-menu-item" type="button" data-mode="stable" role="menuitem">All apps (non-beta)</button>
+            <button class="dl-menu-item" type="button" data-mode="beta" role="menuitem">Beta apps only</button>
+            <button class="dl-menu-item" type="button" data-mode="recent" role="menuitem">Updated in the last 24h</button>
+          </div>
+        </div>
         <div class="chips" role="group" aria-label="Filter by category">
           <button class="chip" data-filter="all" aria-pressed="true"><span class="ms">check</span>All</button>
           <button class="chip" data-filter="android" aria-pressed="false"><span class="ms">check</span>Android apps</button>
@@ -2114,17 +2124,42 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
   }else items.forEach(function(i){i.classList.add('in')});
 
   // category filter
-  // download all (main Android apps, one at a time so the browser doesn't block them)
-  (function(){var btn=document.getElementById('dlAllBtn');if(!btn)return;
-    btn.addEventListener('click',function(){
-      var links=[].slice.call(document.querySelectorAll('.group[data-cat="android"] > .grid > article.card > .card-actions > a.btn.dl'));
-      if(!links.length)return;
-      btn.disabled=true;var i=0,orig=btn.innerHTML;
-      (function next(){
-        if(i>=links.length){btn.innerHTML=orig;btn.disabled=false;return}
-        btn.innerHTML='<span class="ms">download_for_offline</span>Downloading '+(i+1)+' of '+links.length+'…';
-        links[i].click();i++;setTimeout(next,700);
-      })();
+  // download all: a small menu lets you pick which set (one at a time per download, so the browser doesn't block them)
+  (function(){
+    var btn=document.getElementById('dlAllBtn'),menu=document.getElementById('dlAllMenu');if(!btn||!menu)return;
+    function openMenu(o){menu.hidden=!o;btn.setAttribute('aria-expanded',String(o))}
+    btn.addEventListener('click',function(e){e.stopPropagation();openMenu(menu.hidden)});
+    document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)&&e.target!==btn)openMenu(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')openMenu(false)});
+
+    function linksFor(mode){
+      var cards=[].slice.call(document.querySelectorAll('.group[data-cat="android"] > .grid > article.card, .group[data-cat="betas"] > .grid > article.card'));
+      if(mode==='stable')cards=cards.filter(function(c){return c.closest('.group').dataset.cat==='android'});
+      else if(mode==='beta')cards=cards.filter(function(c){return c.closest('.group').dataset.cat==='betas'});
+      else if(mode==='recent')cards=cards.filter(function(c){
+        var u=c.getAttribute('data-updated');if(!u)return false;
+        return (Date.now()-new Date(u).getTime())<24*3600*1000;
+      });
+      var links=[];
+      cards.forEach(function(c){
+        var a=c.querySelector('.card-actions > a.btn.dl');
+        if(a&&a.getAttribute('href'))links.push(a);
+      });
+      return links;
+    }
+    [].slice.call(menu.querySelectorAll('.dl-menu-item')).forEach(function(item){
+      item.addEventListener('click',function(){
+        openMenu(false);
+        var orig='<span class="ms">download_for_offline</span>Download all<span class="ms" style="margin-left:2px">arrow_drop_down</span>';
+        var links=linksFor(item.dataset.mode);
+        if(!links.length){btn.innerHTML='<span class="ms">info</span>Nothing to download';setTimeout(function(){btn.innerHTML=orig},1600);return}
+        btn.disabled=true;var i=0;
+        (function next(){
+          if(i>=links.length){btn.innerHTML=orig;btn.disabled=false;return}
+          btn.innerHTML='<span class="ms">download_for_offline</span>Downloading '+(i+1)+' of '+links.length+'…';
+          links[i].click();i++;setTimeout(next,700);
+        })();
+      });
     });
   })();
 
