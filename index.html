@@ -250,28 +250,28 @@
   },
   {
    "@type": "SoftwareApplication",
-   "name": "Ripple (Android 7 beta)",
+   "name": "Ripple (Android 7)",
    "applicationCategory": "SocialNetworkingApplication",
    "operatingSystem": "Android 7.0+",
-   "softwareVersion": "1.10-a7",
-   "fileSize": "11.5MB",
-   "description": "Experimental Android 7 build of Ripple. Some effects (blur, glass) are reduced.",
+   "softwareVersion": "2.1-a7",
+   "fileSize": "11.6MB",
+   "description": "Android 7 version of Ripple. Some effects (blur, glass) are reduced.",
    "downloadUrl": "https://1tekno4884-sketch.github.io/undertow-studio/Ripple-Android7.apk",
-   "url": "https://1tekno4884-sketch.github.io/undertow-studio/#betas",
+   "url": "https://1tekno4884-sketch.github.io/undertow-studio/#downloads",
    "isAccessibleForFree": true,
    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
    "author": { "@id": "https://1tekno4884-sketch.github.io/undertow-studio/#brayden" }
   },
   {
    "@type": "SoftwareApplication",
-   "name": "Sonar (Android 7 beta)",
+   "name": "Sonar (Android 7)",
    "applicationCategory": "CommunicationApplication",
    "operatingSystem": "Android 7.0+",
-   "softwareVersion": "2.8-a7",
+   "softwareVersion": "2.10-a7",
    "fileSize": "95.0MB",
-   "description": "Experimental Android 7 build of Sonar. Some effects and call extras are reduced.",
-   "downloadUrl": "https://github.com/1tekno4884-sketch/undertow-studio/releases/download/sonar-2.8-a7/Sonar-Android7.apk",
-   "url": "https://1tekno4884-sketch.github.io/undertow-studio/#betas",
+   "description": "Android 7 version of Sonar. Some effects and call extras are reduced.",
+   "downloadUrl": "https://github.com/1tekno4884-sketch/undertow-studio/releases/download/sonar-2.10-a7/Sonar-Android7.apk",
+   "url": "https://1tekno4884-sketch.github.io/undertow-studio/#downloads",
    "isAccessibleForFree": true,
    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
    "author": { "@id": "https://1tekno4884-sketch.github.io/undertow-studio/#brayden" }
@@ -672,15 +672,19 @@ main{padding-top:72px}
   .hero-foot .stats{flex-direction:row;text-align:left;gap:6px 26px;flex-wrap:wrap}
   .hero-foot .stats>div{justify-content:flex-start}
   .wave{width:90vw;top:2%}
-  .float-icons{inset:auto 0 auto 0;top:29%;height:60px}
-  .fi{top:0!important;--s:clamp(40px,11vw,56px)!important}
-  .fi:nth-child(n+7){display:none}
+  /* phones and tablets: every icon in one zig-zag band (a little shoal) between the word and the line under it;
+     the script sets the band's top to just under the word */
+  .hero{--fs:clamp(30px,9vw,50px)}
+  .float-icons{inset:auto 0 auto 0;top:27%;height:calc(var(--fs) * 1.5)}
+  .fi{top:0!important;left:calc(1.5% + var(--i) * 8.1%)!important;--s:var(--fs)!important}
+  .fi:nth-child(even){top:calc(var(--s) * .45)!important}
+  .hero h1.mega .mega-sub{margin-top:calc(var(--fs) * 1.75)}
 }
 @media (max-width:600px){
   .hero{padding-top:78px;border-radius:0 0 30px 30px}
   .brand{font-size:20px;white-space:nowrap}
   .hero-actions .btn{height:44px;padding:0 18px 0 14px}
-  .fi{--s:clamp(42px,12vw,64px)!important}
+  .hero{--fs:clamp(30px,9vw,46px)}
 }
 @media (prefers-reduced-motion:reduce){
   .mq-track,.wave,.bubbles b,.fi>div,.cta-circle .ring .ms{animation:none!important}
@@ -793,11 +797,64 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
 
 </style>
 <noscript><style>.card{opacity:1!important;transform:none!important}</style></noscript>
-<style>.beta-chip{height:22px;margin-left:6px;vertical-align:middle;font-size:11px}#keybinds .app-icon{cursor:pointer;-webkit-user-select:none;user-select:none}
+<style>#keybinds .app-icon{cursor:pointer;-webkit-user-select:none;user-select:none}
 .secret-box{margin-top:14px;padding:14px;border-radius:16px;background:var(--surface-3)}
 .secret-box[hidden],#secretDl[hidden],#secretForm[hidden]{display:none}
 .secret-box form{display:flex;gap:8px;align-items:center}
 .secret-box input{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--outline-variant);background:transparent;color:inherit;font:inherit}
+button.nav-link{border:0;background:transparent;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+button.nav-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media (max-width:420px){.appbar .wrap{gap:4px}.appbar .nav-link{padding:8px 10px}.appbar .yt-top{display:none}}
+.dl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}
+.btn.pick-open{--bg:transparent;--fg:var(--on-surface);border:1.5px solid var(--outline)}
+.btn.pick-open:hover{background:color-mix(in srgb,var(--primary) 10%,transparent)}
+/* ---------- Select apps picker ---------- */
+.pick{border:0;padding:0;margin:auto;width:min(640px,calc(100% - 32px));max-height:min(86vh,820px);border-radius:28px;
+  background:var(--surface);color:var(--on-surface);box-shadow:var(--shadow-hi);overflow:hidden}
+.pick[open]{display:flex;flex-direction:column}
+.pick::backdrop{background:var(--scrim)}
+.pk-head{display:flex;align-items:center;gap:12px;padding:20px 14px 6px 24px}
+.pk-head h2{flex:1;font-family:var(--disp);font-weight:900;font-stretch:62%;font-variation-settings:"wdth" 62;text-transform:uppercase;font-size:34px;line-height:.9;letter-spacing:.01em}
+.pk-sub{padding:0 24px 12px;font-size:13.5px;color:var(--on-surface-variant)}
+.pk-tools{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 14px;border-bottom:1px solid var(--outline-variant)}
+.pk-chip{height:34px;padding:0 14px;border-radius:999px;border:1.5px solid var(--outline);background:transparent;color:var(--on-surface);
+  font:inherit;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pk-chip .ms{font-size:17px}
+.pk-chip:hover{background:var(--surface-2)}
+.pk-chip:focus-visible,.pk-main input:focus-visible,.pk-var input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.pk-list{flex:1;overflow:auto;padding:4px 12px 10px;overscroll-behavior:contain}
+.pk-list h3{display:flex;align-items:center;gap:8px;padding:14px 12px 6px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--on-surface-variant)}
+.pk-list h3 .ms{font-size:18px;color:var(--primary)}
+.pk-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:18px;transition:background-color .2s var(--ease)}
+.pk-row:hover{background:var(--surface-1)}
+.pk-row.on{background:color-mix(in srgb,var(--primary) 9%,transparent)}
+.pk-main{display:flex;align-items:center;gap:12px;flex:1;min-width:0;cursor:pointer}
+.pk-main input,.pk-var input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--hero-b);cursor:pointer}
+.pk-var input{width:16px;height:16px}
+.pk-ic{width:42px;height:42px;flex:none;border-radius:24%;overflow:hidden;box-shadow:0 4px 10px rgba(2,11,46,.22)}
+.pk-ic svg{display:block;width:100%;height:100%}
+.pk-ic.sym{display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#4fa8ff,#1f5bff 55%,#071e6b)}
+.pk-txt{display:flex;flex-direction:column;min-width:0}
+.pk-txt b{font-size:15px;font-weight:650;line-height:1.25}
+.pk-txt small{font-size:12.5px;color:var(--on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-badge{display:inline-flex;align-items:center;height:19px;padding:0 8px;margin-left:8px;border-radius:999px;vertical-align:2px;
+  font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;background:var(--hero-b);color:#fff}
+.pk-badge.ok{background:transparent;color:var(--on-surface-variant);border:1px solid var(--outline-variant)}
+.pk-var{display:inline-flex;align-items:center;gap:6px;flex:none;height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--outline-variant);
+  font-size:12px;font-weight:650;color:var(--on-surface-variant);cursor:pointer;white-space:nowrap}
+.pk-var:has(input:checked){border-color:var(--primary);color:var(--on-surface)}
+.pk-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 20px 18px 24px;border-top:1px solid var(--outline-variant)}
+.pk-hint{flex:1 1 220px;font-size:12.5px;color:var(--on-surface-variant);display:flex;gap:6px;align-items:flex-start}
+.pk-hint .ms{font-size:16px;margin-top:1px}
+.pk-go[disabled]{opacity:.45;cursor:default;transform:none!important;box-shadow:none!important}
+@media (max-width:600px){
+  .pick{width:100%;max-width:100%;margin:auto 0 0;border-radius:26px 26px 0 0;max-height:92vh}
+  .pk-head{padding:18px 8px 4px 18px}.pk-sub,.pk-tools{padding-left:18px;padding-right:18px}
+  .pk-list{padding:2px 6px 8px}.pk-row{padding:8px 10px;gap:8px}
+  .pk-ic{width:38px;height:38px}
+  .pk-var .long{display:none}
+  .pk-foot{padding:12px 16px 16px}.pk-go{flex:1 1 100%}
+}
 </style>
 </head>
 <body>
@@ -806,9 +863,9 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
   <div class="wrap">
     <a class="brand" href="#top"><span class="brand-dot"><span class="ms fill">waves</span></span>Undertow Studio</a>
     <div class="spacer"></div>
-    <a class="nav-link" href="#betas" title="Experimental Android 7 builds of Ripple and Sonar"><span class="ms">science</span><span class="lbl">Betas</span></a>
+    <button class="nav-link" type="button" data-open-picker title="Pick which apps to download" aria-haspopup="dialog"><span class="ms">checklist</span><span class="lbl">Select apps</span></button>
     <a class="nav-link" href="archive.html" title="Older versions of every app"><span class="ms">history</span><span class="lbl">Version archive</span></a>
-    <a class="icon-btn" href="https://www.youtube.com/@Braydens_Tech" target="_blank" rel="noopener" aria-label="YouTube channel" title="YouTube: Braydens_Tech"><span class="ms fill">smart_display</span></a>
+    <a class="icon-btn yt-top" href="https://www.youtube.com/@Braydens_Tech" target="_blank" rel="noopener" aria-label="YouTube channel" title="YouTube: Braydens_Tech"><span class="ms fill">smart_display</span></a>
     <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="ms" id="themeIcon">dark_mode</span></button>
   </div>
 </header>
@@ -830,8 +887,8 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
         <a class="btn glass" href="https://www.youtube.com/@Braydens_Tech" target="_blank" rel="noopener"><span class="ms fill">smart_display</span>YouTube channel</a>
       </div>
       <div class="stats rise d6">
-        <div><b data-count="9">9</b>Downloads</div>
-        <div><b data-count="8">8</b>Android apps</div>
+        <div><b data-count="12">12</b>Downloads</div>
+        <div><b data-count="10">10</b>Android apps</div>
         <div><b data-count="1">1</b>Operating system</div>
       </div>
     </div>
@@ -847,12 +904,16 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
         <p>Pick a category, or scroll through everything.</p>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:12px">
-        <div style="position:relative">
+        <div class="dl-row">
+          <button class="btn tonal pick-open" id="pickBtn" type="button" data-open-picker aria-haspopup="dialog"><span class="ms">checklist</span>Select apps</button>
+          <div style="position:relative">
           <button class="btn dl" id="dlAllBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="ms">download_for_offline</span>Download all<span class="ms" style="margin-left:2px">arrow_drop_down</span></button>
           <div id="dlAllMenu" role="menu" hidden style="position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--surface-2);border-radius:12px;box-shadow:var(--shadow-hi);padding:6px;min-width:230px">
-            <button class="dl-menu-item" type="button" data-mode="stable" role="menuitem">All apps (non-beta)</button>
-            <button class="dl-menu-item" type="button" data-mode="beta" role="menuitem">Beta apps only</button>
+            <button class="dl-menu-item" type="button" data-mode="stable" role="menuitem">All Android apps</button>
+            <button class="dl-menu-item" type="button" data-mode="variant" role="menuitem">All Android 7/8 versions</button>
             <button class="dl-menu-item" type="button" data-mode="recent" role="menuitem">Updated in the last 24h</button>
+            <button class="dl-menu-item" type="button" data-open-picker role="menuitem">Choose apps…</button>
+          </div>
           </div>
         </div>
         <div class="chips" role="group" aria-label="Filter by category">
@@ -860,7 +921,6 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           <button class="chip" data-filter="android" aria-pressed="false"><span class="ms">check</span>Android apps</button>
           <button class="chip" data-filter="os" aria-pressed="false"><span class="ms">check</span>Operating systems</button>
           <button class="chip" data-filter="pc" aria-pressed="false"><span class="ms">check</span>PC apps</button>
-          <button class="chip" data-filter="betas" aria-pressed="false"><span class="ms">check</span>Betas</button>
         </div>
       </div>
     </div>
@@ -868,7 +928,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
     <!-- ===== Android apps ===== -->
     <section class="group" data-cat="android">
       <div class="group-title"><span class="ic"><span class="ms fill">android</span></span><h3>Android apps</h3></div>
-      <p class="group-desc">Native Android apps written in Kotlin with Jetpack Compose and Material 3. Install the APK directly on any phone running Android 8.0 or newer (Lumen, Wake, Ripple and Sonar need Android 10 or newer).</p>
+      <p class="group-desc">Native Android apps written in Kotlin with Jetpack Compose and Material 3. Install the APK directly on any phone running Android 8.0 or newer (Shoal, Lumen, Wake, Ripple and Sonar need Android 10 or newer). Older phone? Most apps have an <b>Android 7 version</b> on their card (Shoal's is for Android 8); Lumen and Wake don't.</p>
       <div class="grid">
 
         <!-- Cobalt -->
@@ -886,7 +946,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           <p class="desc">A productivity app that puts tasks, a calendar, alarms and a focus timer in one place, with an iPhone-style StandBy mode for when your phone is charging and six home-screen widgets. Your data stays on your phone; sync with your Ripple account is optional and end-to-end encrypted, and Cobalt now works on the web too.</p>
           <div class="meta">
             <span class="tag"><span class="ms">category</span>Productivity</span>
-            <span class="tag"><span class="ms">android</span>Android 8.0+</span>
+            <span class="tag"><span class="ms">android</span>Android 8.0+ (or 7.0+)</span>
             <span class="tag"><span class="ms">public</span>Web</span>
             <span class="tag"><span class="ms">sell</span>v1.7</span>
           </div>
@@ -903,11 +963,20 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </ul></div></div>
           </details>
           <div class="card-actions">
-            <a class="btn dl" href="Cobalt.apk" download="Cobalt.apk" data-name="Cobalt"><span class="ms">download</span>Download APK</a>
+            <a class="btn dl" href="Cobalt.apk" download="Cobalt.apk" data-name="Cobalt" data-pick="android"><span class="ms">download</span>Download APK</a>
+            <a class="btn ghost" href="Cobalt-Android7.apk" download="Cobalt-Android7.apk" data-name="Cobalt (Android 7)" data-pick="variant" data-ver="1.7-a7"><span class="ms">download</span>Android 7 version</a>
             <a class="btn ghost" href="https://1tekno4884-sketch.github.io/cobalt-web/" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Open Cobalt on the web</a>
-            <span class="size"><span class="ms">folder_zip</span>4.4 MB</span>
+            <span class="size"><span class="ms">folder_zip</span>4.4 MB · 4.6 MB</span>
           </div>
         
+          <details class="feat">
+            <summary><span class="ms">history</span>Android 7 version<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">android</span><span><b>v1.7-a7 for Android 7.0 and 7.1</b>: the same app, account and servers, rebuilt for older phones. Tested on an emulator but not on real phones yet, so expect rough edges.</span></li>
+              <li><span class="ms">notifications</span><span><b>Notifications</b>: Android 7 has no per-category notification settings, so there is one switch for the whole app.</span></li>
+              <li><span class="ms">verified</span><span><b>Everything else is the same</b>: sync, timers, planner and habits work as in Cobalt.</span></li>
+            </ul></div></div>
+          </details>
           <details class="feat fb" data-app="Cobalt">
             <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
             <div class="feat-body"><div>
@@ -942,7 +1011,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           <p class="desc">A calm Android launcher: a list home that keeps your favourite apps one tap away and every other app one swipe away along an alphabet wave, or an optional grid home with pages, a dock, a drawer, folders and widgets. Every premium feature is included for free, plus a lot of extra customisation.</p>
           <div class="meta">
             <span class="tag"><span class="ms">category</span>Launcher</span>
-            <span class="tag"><span class="ms">android</span>Android 8.0+</span>
+            <span class="tag"><span class="ms">android</span>Android 8.0+ (or 7.0+)</span>
             <span class="tag"><span class="ms">sell</span>v2.3</span>
           </div>
           <details class="feat">
@@ -959,8 +1028,9 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </ul></div></div>
           </details>
           <div class="card-actions">
-            <a class="btn dl" href="Tide.apk" download="Tide.apk" data-name="Tide"><span class="ms">download</span>Download APK</a>
-            <span class="size"><span class="ms">folder_zip</span>5.0 MB</span>
+            <a class="btn dl" href="Tide.apk" download="Tide.apk" data-name="Tide" data-pick="android"><span class="ms">download</span>Download APK</a>
+            <a class="btn ghost" href="Tide-Android7.apk" download="Tide-Android7.apk" data-name="Tide (Android 7)" data-pick="variant" data-ver="2.3-a7"><span class="ms">download</span>Android 7 version</a>
+            <span class="size"><span class="ms">folder_zip</span>5.0 MB · 5.2 MB</span>
           </div>
           <p class="fb-note" id="tdHint" aria-live="polite" hidden></p>
           <div id="tdBox" class="secret-box" hidden>
@@ -973,13 +1043,22 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
               <h5 style="margin:6px 0 4px;font-size:15px">Tide Dev (developer edition)</h5>
               <p class="fb-note" style="margin:0 0 8px">For your own phone. Installs next to Tide. With USB debugging, a small script gives it adb-level control: a custom Quick Settings layout and system colours, a Liquid Glass control center and lock screen. Your real PIN and fingerprint still unlock the phone, and one command (or the big Restore button) puts everything back.</p>
               <div class="card-actions">
-                <a class="btn dl" id="tdApk" data-href="Tide-Dev.apk" download="Tide-Dev.apk" data-name="Tide Dev"><span class="ms">download</span>Tide Dev APK</a>
-                <a class="btn dl" id="tdTools" data-href="TideDev-tools.zip" download="TideDev-tools.zip" data-name="Tide Dev tools"><span class="ms">terminal</span>PC tools (.zip)</a>
+                <a class="btn dl" id="tdApk" data-href="Tide-Dev.apk" download="Tide-Dev.apk" data-name="Tide Dev" data-pick="android" data-ver="2.3-dev"><span class="ms">download</span>Tide Dev APK</a>
+                <a class="btn dl" id="tdTools" data-href="TideDev-tools.zip" download="TideDev-tools.zip" data-name="Tide Dev tools" data-pick="desktop" data-ver="2.3-dev"><span class="ms">terminal</span>PC tools (.zip)</a>
               </div>
               <p class="fb-note" style="margin:6px 2px 0">Start: install the APK, plug in with USB debugging on, then run <code>adb shell sh /sdcard/Download/TideDev/start.sh</code> (Tide Dev saves the script there; the zip has it too, plus run scripts for Linux, macOS and Windows). Undo everything: <code>adb shell sh /sdcard/Download/TideDev/start.sh --restore</code>. No root needed. Version 2.3-dev, 5.1 MB, SHA-256 <code style="word-break:break-all">f9d3aec316268c2a50177b3c2a9af1fcb55126c3bd302553c1c2845a957f5470</code>.</p>
             </div>
           </div>
         
+          <details class="feat">
+            <summary><span class="ms">history</span>Android 7 version<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">android</span><span><b>v2.3-a7 for Android 7.0 and 7.1</b>: the same app, account and servers, rebuilt for older phones. Tested on an emulator but not on real phones yet, so expect rough edges.</span></li>
+              <li><span class="ms">text_fields</span><span><b>System font only</b>: the bundled variable fonts fall back to your phone's font.</span></li>
+              <li><span class="ms">apps</span><span><b>Shortcuts</b>: no app shortcuts on Android 7.0, and other apps cannot add icons to your home screen.</span></li>
+              <li><span class="ms">palette</span><span><b>No wallpaper-colour theming</b>: choose an accent colour in Tide instead.</span></li>
+            </ul></div></div>
+          </details>
           <details class="feat fb" data-app="Tide">
             <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
             <div class="feat-body"><div>
@@ -1000,10 +1079,10 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
         </article>
 
         <!-- Shoal -->
-        <article class="card" style="--accent:#4FC3F7" data-updated="2026-12-12T11:45:00-06:00" id="shoal">
+        <article class="card" style="--accent:#4fa8ff" data-updated="2026-12-12T11:45:00-06:00" id="shoal">
           <div class="card-top">
             <div class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 108 108"><defs><linearGradient id="shg1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="108" y2="108"><stop offset="0" stop-color="#4FC3F7"/><stop offset="1" stop-color="#06323F"/></linearGradient></defs><rect width="108" height="108" fill="url(#shg1)"/><path d="M14 58 Q32 42 50 58 T86 58" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="6" stroke-linecap="round"/><path d="M14 74 Q32 58 50 74 T86 74" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/><path d="M14 42 Q32 26 50 42 T86 42" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/></svg>
+              <svg viewBox="18 18 72 72"><defs><linearGradient id="shg1" gradientUnits="userSpaceOnUse" x1="90" y1="18" x2="18" y2="90"><stop offset="0" stop-color="#4FA8FF"/><stop offset=".55" stop-color="#1F5BFF"/><stop offset="1" stop-color="#071E6B"/></linearGradient><radialGradient id="shg2" gradientUnits="userSpaceOnUse" cx="54" cy="54" r="34"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.12"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs><path d="M0,0h108v108h-108z" fill="url(#shg1)"/><path d="M54,54m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" fill="url(#shg2)"/><g transform="translate(4,-4)"><path d="M30,40 C40,34 52,34 60,40 C52,46 40,46 30,40 Z M58,40 L68,32 L64,40 L68,48 Z" fill="#B5D9FF" fill-opacity=".6"/><path d="M24,58 C36,51 50,51 59,58 C50,65 36,65 24,58 Z M57,58 L68,49 L63,58 L68,67 Z" fill="#DCEEFF" fill-opacity=".88"/><path d="M34,76 C45,70 58,70 67,76 C58,82 45,82 34,76 Z M65,76 L76,68 L71,76 L76,84 Z" fill="#FFFFFF"/></g></svg>
             </div>
             <div>
               <h4>Shoal</h4>
@@ -1031,8 +1110,8 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </ul></div></div>
           </details>
           <div class="card-actions">
-            <a class="btn dl" href="Shoal.apk" download="Shoal.apk" data-name="Shoal"><span class="ms">download</span>Download APK</a>
-            <a class="btn ghost" href="Shoal-Android8.apk" download="Shoal-Android8.apk" data-name="Shoal (Android 8)"><span class="ms">download</span>Android 8 version</a>
+            <a class="btn dl" href="Shoal.apk" download="Shoal.apk" data-name="Shoal" data-pick="android"><span class="ms">download</span>Download APK</a>
+            <a class="btn ghost" href="Shoal-Android8.apk" download="Shoal-Android8.apk" data-name="Shoal (Android 8)" data-pick="variant" data-ver="1.9.1-a8"><span class="ms">download</span>Android 8 version</a>
             <span class="size"><span class="ms">folder_zip</span>3.5 MB · 1.9 MB</span>
           </div>
           <details class="feat fb" data-app="Shoal">
@@ -1069,7 +1148,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           <p class="desc">A clean music player for the songs on your phone. Add music by sharing audio files to Swell from any app, or pick songs and folders from your phone. No ads, no account and no internet access at all.</p>
           <div class="meta">
             <span class="tag"><span class="ms">category</span>Music</span>
-            <span class="tag"><span class="ms">android</span>Android 8.0+</span>
+            <span class="tag"><span class="ms">android</span>Android 8.0+ (or 7.0+)</span>
             <span class="tag"><span class="ms">sell</span>v1.5</span>
           </div>
           <details class="feat">
@@ -1086,10 +1165,19 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </ul></div></div>
           </details>
           <div class="card-actions">
-            <a class="btn dl" href="Swell.apk" download="Swell.apk" data-name="Swell"><span class="ms">download</span>Download APK</a>
-            <span class="size"><span class="ms">folder_zip</span>6.0 MB</span>
+            <a class="btn dl" href="Swell.apk" download="Swell.apk" data-name="Swell" data-pick="android"><span class="ms">download</span>Download APK</a>
+            <a class="btn ghost" href="Swell-Android7.apk" download="Swell-Android7.apk" data-name="Swell (Android 7)" data-pick="variant" data-ver="1.5-a7"><span class="ms">download</span>Android 7 version</a>
+            <span class="size"><span class="ms">folder_zip</span>6.0 MB · 6.1 MB</span>
           </div>
         
+          <details class="feat">
+            <summary><span class="ms">history</span>Android 7 version<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">android</span><span><b>v1.5-a7 for Android 7.0 and 7.1</b>: the same app, account and servers, rebuilt for older phones. Tested on an emulator but not on real phones yet, so expect rough edges.</span></li>
+              <li><span class="ms">text_fields</span><span><b>System font only</b>: the bundled variable fonts fall back to your phone's font.</span></li>
+              <li><span class="ms">blur_off</span><span><b>No blur</b>: blur and Sea Glass effects need Android 12, so they appear as plain tints.</span></li>
+            </ul></div></div>
+          </details>
           <details class="feat fb" data-app="Swell">
             <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
             <div class="feat-body"><div>
@@ -1148,7 +1236,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </ul></div></div>
           </details>
           <div class="card-actions">
-            <a class="btn dl" href="Lumen.apk" download="Lumen.apk" data-name="Lumen"><span class="ms">download</span>Download APK</a>
+            <a class="btn dl" href="Lumen.apk" download="Lumen.apk" data-name="Lumen" data-pick="android"><span class="ms">download</span>Download APK</a>
             <span class="size"><span class="ms">folder_zip</span>8.8 MB</span>
           </div>
         
@@ -1206,7 +1294,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </ul></div></div>
           </details>
           <div class="card-actions">
-            <a class="btn dl" href="Wake.apk" download="Wake.apk" data-name="Wake"><span class="ms">download</span>Download APK</a>
+            <a class="btn dl" href="Wake.apk" download="Wake.apk" data-name="Wake" data-pick="android"><span class="ms">download</span>Download APK</a>
             <span class="size"><span class="ms">folder_zip</span>64.0 MB</span>
           </div>
         
@@ -1244,7 +1332,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           <p class="desc">A free social app: short videos you swipe through, posts and threads, Pools (communities) with upvotes, stories, chats with disappearing snaps and wave streaks, and a camera-first creator. Your account works on any phone and on the web. No ads, no paywalls, no Pro tier.</p>
           <div class="meta">
             <span class="tag"><span class="ms">category</span>Social</span>
-            <span class="tag"><span class="ms">android</span>Android 10+</span>
+            <span class="tag"><span class="ms">android</span>Android 10+ (or 7.0+)</span>
             <span class="tag"><span class="ms">public</span>Online</span>
             <span class="tag"><span class="ms">sell</span>v2.1</span>
           </div>
@@ -1262,14 +1350,26 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </ul></div></div>
           </details>
           <div class="card-actions">
-            <a class="btn dl" href="Ripple.apk" download="Ripple.apk" data-name="Ripple"><span class="ms">download</span>Download APK</a>
+            <a class="btn dl" href="Ripple.apk" download="Ripple.apk" data-name="Ripple" data-pick="android"><span class="ms">download</span>Download APK</a>
+            <a class="btn ghost" href="Ripple-Android7.apk" download="Ripple-Android7.apk" data-name="Ripple (Android 7)" data-pick="variant" data-ver="2.1-a7"><span class="ms">download</span>Android 7 version</a>
             <a class="btn ghost" href="https://1tekno4884-sketch.github.io/ripple-web/" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Open Ripple on the web</a>
-            <span class="size"><span class="ms">folder_zip</span>18.4 MB</span>
+            <span class="size"><span class="ms">folder_zip</span>18.4 MB · 11.6 MB</span>
           </div>
         
           <details class="feat disc" id="ripple-discussion" data-board="ripple">
             <summary><span class="ms">forum</span>Harbor: talk about Ripple<span class="count"></span><span class="ms chev">expand_more</span></summary>
             <div class="feat-body"><div><div class="hb"><p class="fb-note">Loading the discussion…</p></div></div></div>
+          </details>
+          <details class="feat">
+            <summary><span class="ms">history</span>Android 7 version<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">android</span><span><b>v2.1-a7 for Android 7.0 and 7.1</b>: the same app, account and servers, rebuilt for older phones. Tested on an emulator but not on real phones yet, so expect rough edges.</span></li>
+              <li><span class="ms">blur_off</span><span><b>No blur or glass</b>: Sea Glass is a plain tint, backdrops use a pre-blurred copy of your photo, and sensitive images stay hidden instead of blurred.</span></li>
+              <li><span class="ms">vibration</span><span><b>Simpler haptics</b>: one plain buzz instead of the different haptic feels.</span></li>
+              <li><span class="ms">notifications</span><span><b>Notifications</b>: Android 7 has no per-category notification settings, so there is one switch for the whole app.</span></li>
+              <li><span class="ms">block</span><span><b>Not available on Android 7</b>: the owner backup export. The app says so instead of crashing.</span></li>
+              <li><span class="ms">verified</span><span><b>Same account and servers</b>: sign in with the same username and password; everything else works as in Ripple.</span></li>
+            </ul></div></div>
           </details>
           <details class="feat fb" data-app="Ripple">
             <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
@@ -1304,7 +1404,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           <p class="desc">A free messaging and calling app for your Ripple account: the same chats, friends and follows, plus voice and video calls, snaps, Roll Call and tons of stickers. Works on Android and on the web. No ads, no paywalls, no Pro tier.</p>
           <div class="meta">
             <span class="tag"><span class="ms">category</span>Messaging</span>
-            <span class="tag"><span class="ms">android</span>Android 10+</span>
+            <span class="tag"><span class="ms">android</span>Android 10+ (or 7.0+)</span>
             <span class="tag"><span class="ms">public</span>Online</span>
             <span class="tag"><span class="ms">sell</span>v2.10</span>
           </div>
@@ -1323,13 +1423,26 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </ul></div></div>
           </details>
           <div class="card-actions">
-            <a class="btn dl" href="https://github.com/1tekno4884-sketch/undertow-studio/releases/download/sonar-2.10/Sonar.apk" data-name="Sonar"><span class="ms">download</span>Download APK</a>
+            <a class="btn dl" href="https://github.com/1tekno4884-sketch/undertow-studio/releases/download/sonar-2.10/Sonar.apk" data-name="Sonar" data-pick="android"><span class="ms">download</span>Download APK</a>
+            <a class="btn ghost" href="https://github.com/1tekno4884-sketch/undertow-studio/releases/download/sonar-2.10-a7/Sonar-Android7.apk" data-name="Sonar (Android 7)" data-pick="variant" data-ver="2.10-a7"><span class="ms">download</span>Android 7 version</a>
             <a class="btn ghost" href="https://1tekno4884-sketch.github.io/sonar-web/" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Open Sonar on the web</a>
-            <span class="size"><span class="ms">folder_zip</span>104.6 MB</span>
+            <span class="size"><span class="ms">folder_zip</span>104.6 MB · 95.0 MB</span>
           </div>
           <details class="feat disc" id="sonar-discussion" data-board="sonar">
             <summary><span class="ms">forum</span>Harbor: talk about Sonar<span class="count"></span><span class="ms chev">expand_more</span></summary>
             <div class="feat-body"><div><div class="hb"><p class="fb-note">Loading the discussion…</p></div></div></div>
+          </details>
+          <details class="feat">
+            <summary><span class="ms">history</span>Android 7 version<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">android</span><span><b>v2.10-a7 for Android 7.0 and 7.1</b>: the same app, account and servers, rebuilt for older phones. Tested on an emulator but not on real phones yet, so expect rough edges.</span></li>
+              <li><span class="ms">blur_off</span><span><b>No blur or glass</b>: Sea Glass is a plain tint, backdrops use a pre-blurred copy of your photo, and sensitive images stay hidden instead of blurred.</span></li>
+              <li><span class="ms">call</span><span><b>Calls</b>: voice and video calls work, but without the system call integration (Bluetooth headset and car buttons) and without picture-in-picture.</span></li>
+              <li><span class="ms">block</span><span><b>Not available on Android 7</b>: Loop clips, the Echolocation beta and the owner backup export. Each says so instead of crashing.</span></li>
+              <li><span class="ms">notifications</span><span><b>Notifications</b>: no per-category settings (Android 7 has no notification channels), no chat bubbles and no "add widget" button (long-press your home screen).</span></li>
+              <li><span class="ms">psychology</span><span><b>Smart features</b> (sticker cut-out, face lenses, translate, text from camera) depend on Google Play services being up to date on your phone.</span></li>
+              <li><span class="ms">vibration</span><span><b>Simpler haptics</b>: one plain buzz instead of the different haptic feels.</span></li>
+            </ul></div></div>
           </details>
           <details class="feat fb" data-app="Sonar">
             <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
@@ -1364,7 +1477,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           <p class="desc">A game builder for Android: drag things onto a scene, add simple rules, play-test, and publish your game to the Games section of Sonar and Ripple. 2D and 3D, real shaders and a 3D model maker, all free.</p>
           <div class="meta">
             <span class="tag"><span class="ms">category</span>Game builder</span>
-            <span class="tag"><span class="ms">android</span>Android 8.0+</span>
+            <span class="tag"><span class="ms">android</span>Android 8.0+ (or 7.0+)</span>
             <span class="tag"><span class="ms">sell</span>v1.4</span>
           </div>
           <details class="feat">
@@ -1381,9 +1494,18 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </ul></div></div>
           </details>
           <div class="card-actions">
-            <a class="btn dl" href="Lagoon.apk" download="Lagoon.apk" data-name="Lagoon"><span class="ms">download</span>Download APK</a>
-            <span class="size"><span class="ms">folder_zip</span>3.4 MB</span>
+            <a class="btn dl" href="Lagoon.apk" download="Lagoon.apk" data-name="Lagoon" data-pick="android"><span class="ms">download</span>Download APK</a>
+            <a class="btn ghost" href="Lagoon-Android7.apk" download="Lagoon-Android7.apk" data-name="Lagoon (Android 7)" data-pick="variant" data-ver="1.3-a7"><span class="ms">download</span>Android 7 version</a>
+            <span class="size"><span class="ms">folder_zip</span>3.4 MB · 3.4 MB</span>
           </div>
+          <details class="feat">
+            <summary><span class="ms">history</span>Android 7 version<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">android</span><span><b>v1.3-a7 for Android 7.0 and 7.1</b>: the same app, account and servers, rebuilt for older phones. Tested on an emulator but not on real phones yet, so expect rough edges.</span></li>
+              <li><span class="ms">text_fields</span><span><b>System font only</b>: the bundled variable fonts fall back to your phone's font.</span></li>
+              <li><span class="ms">public</span><span><b>Games run in your phone's WebView</b>: update "Android System WebView" in the Play Store if a game looks wrong.</span></li>
+            </ul></div></div>
+          </details>
           <details class="feat fb" data-app="Lagoon">
             <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
             <div class="feat-body"><div>
@@ -1419,7 +1541,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           <p class="desc">A free web browser for Android and Linux with a Zen-style layout: tabs down the side, Spaces to keep things apart, and a start page you can make your own. No ads, no tracking, Google search by default.</p>
           <div class="meta">
             <span class="tag"><span class="ms">category</span>Browser</span>
-            <span class="tag"><span class="ms">android</span>Android 8.0+</span>
+            <span class="tag"><span class="ms">android</span>Android 8.0+ (or 7.0+)</span>
             <span class="tag"><span class="ms">computer</span>Linux (x86_64)</span>
             <span class="tag"><span class="ms">sell</span>v1.3</span>
           </div>
@@ -1433,16 +1555,17 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
               <li><span class="ms">schedule</span><span><b>Many clock styles</b> for your start page.</span></li>
               <li><span class="ms">key</span><span><b>Password manager</b>: your passwords are stored encrypted, with optional sync between your devices.</span></li>
               <li><span class="ms">sync</span><span><b>Sign in with your Ripple account</b> to sync your Spaces and settings across phone and PC.</span></li>
-              <li><span class="ms">public</span><span><b>Firefox engine on Android</b> (v1.1): Google sign-in works, with built-in tracker blocking. Needs Android 8+ and a 64-bit phone; on Android 7 use the beta build in the Betas tab.</span></li>
+              <li><span class="ms">public</span><span><b>Firefox engine on Android</b> (v1.1): Google sign-in works, with built-in tracker blocking. Needs Android 8+ and a 64-bit phone; on Android 7 use the Android 7 version below (it uses your phone's WebView instead).</span></li>
               <li><span class="ms">search</span><span><b>Google search</b> is the default, and you can change it in Settings.</span></li>
             </ul></div></div>
           </details>
           <div class="card-actions">
-            <a class="btn dl" href="https://github.com/1tekno4884-sketch/undertow-studio/releases/download/reef-1.3/Reef.apk" data-name="Reef (Android)"><span class="ms">download</span>Android APK (Android 8+)</a>
-            <span class="size"><span class="ms">folder_zip</span>96 MB</span>
+            <a class="btn dl" href="https://github.com/1tekno4884-sketch/undertow-studio/releases/download/reef-1.3/Reef.apk" data-name="Reef (Android)" data-pick="android"><span class="ms">download</span>Android APK (Android 8+)</a>
+            <a class="btn ghost" href="Reef-Android7.apk" download="Reef-Android7.apk" data-name="Reef (Android 7)" data-pick="variant" data-ver="1.2-a7"><span class="ms">download</span>Android 7 version</a>
+            <span class="size"><span class="ms">folder_zip</span>96 MB · 3.0 MB</span>
           </div>
           <div class="card-actions">
-            <a class="btn dl" href="Reef-linux-x86_64.tar.gz" download="Reef-linux-x86_64.tar.gz" data-name="Reef (Linux)"><span class="ms">download</span>Linux (.tar.gz)</a>
+            <a class="btn dl" href="Reef-linux-x86_64.tar.gz" download="Reef-linux-x86_64.tar.gz" data-name="Reef (Linux)" data-pick="desktop" data-ver="1.2"><span class="ms">download</span>Linux (.tar.gz)</a>
             <span class="size"><span class="ms">folder_zip</span>110 KB</span>
             <a class="btn ghost" href="Reef-linux-SHA256SUMS.txt" download><span class="ms">verified</span>SHA256</a>
           </div>
@@ -1458,6 +1581,14 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
           <div class="card-actions">
             <a class="btn ghost" href="https://1tekno4884-sketch.github.io/reef-web/" target="_blank" rel="noopener"><span class="ms">open_in_new</span>Try the start page</a>
           </div>
+          <details class="feat">
+            <summary><span class="ms">history</span>Android 7 version<span class="ms chev">expand_more</span></summary>
+            <div class="feat-body"><div><ul>
+              <li><span class="ms">android</span><span><b>v1.2-a7 for Android 7.0 and 7.1</b>: the same app, account and servers, rebuilt for older phones. Tested on an emulator but not on real phones yet, so expect rough edges.</span></li>
+              <li><span class="ms">animation</span><span><b>Animations reduced by default</b>: switching tabs is plain, because heavy animations can run out of memory on some Android 7 phones. You can change it in Settings.</span></li>
+              <li><span class="ms">shield</span><span><b>Depends on your WebView</b>: Safe Browsing, per-profile private tabs and automatic dark mode need an up-to-date Android System WebView.</span></li>
+            </ul></div></div>
+          </details>
           <details class="feat fb" data-app="Reef">
             <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
             <div class="feat-body"><div>
@@ -1534,7 +1665,7 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             <span class="ms pv-go">open_in_new</span>
           </a>
           <div class="card-actions">
-            <a class="btn dl" href="https://github.com/1tekno4884-sketch/undertow-studio/releases/download/nava-os-2026.11.14/nava-os-2026.11.14-x86_64.iso.xz" data-name="Nava OS"><span class="ms">download</span>Download ISO</a>
+            <a class="btn dl" href="https://github.com/1tekno4884-sketch/undertow-studio/releases/download/nava-os-2026.11.14/nava-os-2026.11.14-x86_64.iso.xz" data-name="Nava OS" data-pick="desktop"><span class="ms">download</span>Download ISO</a>
             <span class="size"><span class="ms">album</span>2.1 GB (.iso.xz)</span>
           </div>
         
@@ -1596,8 +1727,8 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
             </ul></div></div>
           </details>
           <div class="card-actions">
-            <a class="btn dl" href="Keybinds-noctalia.tar.gz" download="Keybinds-noctalia.tar.gz" data-name="Keybinds (Linux)"><span class="ms">download</span>Linux (.tar.gz)</a>
-            <a class="btn dl" href="Keybinds-macos.dmg" download="Keybinds-macos.dmg" data-name="Keybinds (macOS)"><span class="ms">download</span>macOS (.dmg)</a>
+            <a class="btn dl" href="Keybinds-noctalia.tar.gz" download="Keybinds-noctalia.tar.gz" data-name="Keybinds (Linux)" data-pick="desktop" data-ver="1.0"><span class="ms">download</span>Linux (.tar.gz)</a>
+            <a class="btn dl" href="Keybinds-macos.dmg" download="Keybinds-macos.dmg" data-name="Keybinds (macOS)" data-pick="desktop" data-ver="1.1"><span class="ms">download</span>macOS (.dmg)</a>
             <span class="size"><span class="ms">folder_zip</span>7 KB / 477 KB</span>
           </div>
           <details class="feat">
@@ -1626,9 +1757,9 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
               <h5 style="margin:6px 0 4px;font-size:15px">MAC Switcher 2.0</h5>
               <p class="fb-note" style="margin:0 0 8px">Pick a network and choose which MAC address your computer uses on it: random every time, one fake MAC kept for that network, a MAC you type, or your real one. A notification tells you whether the MAC really changed. Now a proper app for <b>Linux, macOS and Windows</b>: a real Mac app and a real Windows .exe, no Python to install. Only use it on networks and devices you are allowed to.</p>
               <div class="card-actions">
-                <a class="btn dl" id="secretLink" data-href="MacSwitch-linux.tar.gz" download="MacSwitch-linux.tar.gz" data-name="MAC Switcher (Linux)"><span class="ms">download</span>Linux (.tar.gz)</a>
-                <a class="btn dl" data-href="MacSwitch-macos.dmg" download="MacSwitch-macos.dmg" data-name="MAC Switcher (macOS)"><span class="ms">download</span>macOS (.dmg)</a>
-                <a class="btn dl" data-href="MacSwitch-windows.exe" download="MacSwitch-windows.exe" data-name="MAC Switcher (Windows)"><span class="ms">download</span>Windows (.exe)</a>
+                <a class="btn dl" id="secretLink" data-href="MacSwitch-linux.tar.gz" download="MacSwitch-linux.tar.gz" data-name="MAC Switcher (Linux)" data-pick="desktop" data-ver="2.0"><span class="ms">download</span>Linux (.tar.gz)</a>
+                <a class="btn dl" data-href="MacSwitch-macos.dmg" download="MacSwitch-macos.dmg" data-name="MAC Switcher (macOS)" data-pick="desktop" data-ver="2.0"><span class="ms">download</span>macOS (.dmg)</a>
+                <a class="btn dl" data-href="MacSwitch-windows.exe" download="MacSwitch-windows.exe" data-name="MAC Switcher (Windows)" data-pick="desktop" data-ver="2.0"><span class="ms">download</span>Windows (.exe)</a>
                 <span class="size"><span class="ms">folder_zip</span>37 KB / 20 MB / 11.7 MB</span>
               </div>
               <p class="fb-note" style="margin:8px 2px 0"><b>Not signed with a paid certificate</b> (no Apple Developer ID or Windows code-signing certificate), so the first start needs one extra click, shown below. The Mac app is ad-hoc signed but not notarized by Apple.</p>
@@ -1638,352 +1769,6 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
               <p class="fb-note" style="margin:6px 2px 0">Older: <a class="dl" data-href="archive/MacSwitch-hyprland-1.0.tar.gz" download="MacSwitch-hyprland-1.0.tar.gz" data-name="MAC Switcher 1.0 (Hyprland)">v1.0, the fzf terminal version for Hyprland</a> (2 KB, SHA-256 <code style="word-break:break-all">9f8b84f8a06158716899856bdaee0a96a0469898668aed096485aa6c9790e81c</code>). The 2.0 Python-script zips that need Python installed: <a class="dl" data-href="archive/MacSwitch-macos-2.0-python.zip" download="MacSwitch-macos-2.0-python.zip" data-name="MAC Switcher 2.0 Python (macOS)">macOS</a> (42 KB, SHA-256 <code style="word-break:break-all">e0b6a4d1c0b7da2d21a1153e9862957557918088f7c226cfe4bece7dff494293</code>), <a class="dl" data-href="archive/MacSwitch-windows-2.0-python.zip" download="MacSwitch-windows-2.0-python.zip" data-name="MAC Switcher 2.0 Python (Windows)">Windows</a> (41 KB, SHA-256 <code style="word-break:break-all">70c5cc9ad10049bad72cdbce3fe4f3b96afc884ec95427ef4a667900501279f5</code>).</p>
             </div>
           </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ===== Betas ===== -->
-    <section class="group" data-cat="betas" id="betas" style="scroll-margin-top:88px">
-      <div class="group-title"><span class="ic"><span class="ms fill">science</span></span><h3>Betas</h3></div>
-      <p class="group-desc">Early apps, and our usual apps rebuilt for Android 7.0/7.1 (the normal apps need Android 10 or newer). These have been tested on an emulator but not on real phones yet, so expect rough edges. Lumen and Wake are not available for Android 7.</p>
-      <div class="grid">
-
-        <article class="card" style="--accent:#1565ff" data-updated="2026-12-11T18:36:00-06:00">
-          <div class="card-top">
-            <div class="app-icon" aria-hidden="true">
-              <svg viewBox="18 18 72 72"><defs><linearGradient id="riig1b" gradientUnits="userSpaceOnUse" x1="90" y1="18" x2="18" y2="90"><stop offset="0" stop-color="#4FA8FF"/><stop offset=".55" stop-color="#1F5BFF"/><stop offset="1" stop-color="#071E6B"/></linearGradient><linearGradient id="riig2b" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="78" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.60"/><stop offset="1" stop-color="#B5D9FF" stop-opacity="0.60"/></linearGradient><linearGradient id="riig3b" gradientUnits="userSpaceOnUse" x1="41" y1="0" x2="67" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEEFF"/></linearGradient><linearGradient id="riig4b" gradientUnits="userSpaceOnUse" x1="42" y1="28" x2="66" y2="62"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#EEF6FF"/><stop offset="1" stop-color="#DCEEFF"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#riig1b)"/><path d="M0,0h108v60c-30,-8 -60,-30 -108,-20z" fill="#FFFFFF" fill-opacity="0.04"/><path d="M30,74a24,6.5 0,1 0,48 0a24,6.5 0,1 0,-48 0z" fill="none" stroke="url(#riig2b)" stroke-width="2.6"/><path d="M41,74a13,3.4 0,1 0,26 0a13,3.4 0,1 0,-26 0z" fill="none" stroke="url(#riig3b)" stroke-width="2.6"/><path d="M54,22C54,22 40,38.5 40,49.5A14,14 0,0 0,68 49.5C68,38.5 54,22 54,22Z" fill="url(#riig4b)"/><path d="M47.5,45.5c0.4,-3.6 2.6,-7.4 4.6,-10.2" fill="none" stroke="#1F5BFF" stroke-width="2.6" stroke-linecap="round"/></svg>
-            </div>
-            <div>
-              <h4>Ripple <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
-              <span class="byline"><span class="av">B</span>Made by Brayden</span>
-            </div>
-          </div>
-          <p class="tagline">Make some waves, on an older phone.</p>
-          <p class="desc">The Ripple social app (Shorts, posts, Pools, stories and chats) built for Android 7.0 and newer. Same account, same servers, same look, with a few effects turned down.</p>
-          <div class="meta">
-            <span class="tag"><span class="ms">science</span>Beta</span>
-            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
-            <span class="tag"><span class="ms">sell</span>v2.1-a7</span>
-          </div>
-          <details class="feat" open>
-            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div><ul>
-              <li><span class="ms">blur_off</span><span><b>No blur or glass</b>: Sea Glass is a plain tint, backdrops use a pre-blurred copy of your photo, and sensitive images stay hidden instead of blurred.</span></li>
-              <li><span class="ms">vibration</span><span><b>Simpler haptics</b>: one plain buzz instead of the different haptic feels.</span></li>
-              <li><span class="ms">notifications</span><span><b>Notifications</b>: Android 7 has no per-category notification settings, so there is one switch for the whole app.</span></li>
-              <li><span class="ms">block</span><span><b>Not available on Android 7</b>: the owner backup export. The app says so instead of crashing.</span></li>
-              <li><span class="ms">verified</span><span><b>Same account and servers</b>: sign in with the same username and password; everything else works as in Ripple.</span></li>
-            </ul></div></div>
-          </details>
-          <div class="card-actions">
-            <a class="btn dl" href="Ripple-Android7.apk" download="Ripple-Android7.apk" data-name="Ripple (Android 7 beta)"><span class="ms">download</span>Download APK</a>
-            <span class="size"><span class="ms">folder_zip</span>11.6 MB</span>
-          </div>
-          <details class="feat fb" data-app="Ripple (Android 7 beta)">
-            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div>
-              <form class="fb-form" novalidate>
-                <div class="fb-kinds" role="group" aria-label="Type of feedback">
-                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
-                </div>
-                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
-                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
-                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
-                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
-              </form>
-            </div></div>
-          </details>
-        </article>
-
-        <article class="card" style="--accent:#1494b8" data-updated="2026-12-11T18:36:00-06:00">
-          <div class="card-top">
-            <div class="app-icon" aria-hidden="true">
-              <svg viewBox="18 18 72 72"><defs><linearGradient id="soig1b" gradientUnits="userSpaceOnUse" x1="90" y1="18" x2="18" y2="90"><stop offset="0" stop-color="#4FA8FF"/><stop offset=".55" stop-color="#1F5BFF"/><stop offset="1" stop-color="#071E6B"/></linearGradient><linearGradient id="soig2b" gradientUnits="userSpaceOnUse" x1="54" y1="24" x2="84" y2="54"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.12"/><stop offset="1" stop-color="#B5D9FF" stop-opacity="0.40"/></linearGradient><linearGradient id="soig3b" gradientUnits="userSpaceOnUse" x1="24" y1="24" x2="84" y2="84"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.60"/><stop offset="1" stop-color="#B5D9FF" stop-opacity="0.60"/></linearGradient><linearGradient id="soig4b" gradientUnits="userSpaceOnUse" x1="37" y1="37" x2="71" y2="71"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEEFF"/></linearGradient><linearGradient id="soig5b" gradientUnits="userSpaceOnUse" x1="47" y1="47" x2="61" y2="61"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6F2FF"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#soig1b)"/><path d="M0,0h108v60c-30,-8 -60,-30 -108,-20z" fill="#FFFFFF" fill-opacity="0.04"/><path d="M54,54L54,24A30,30 0,0 1,84 54Z" fill="url(#soig2b)"/><path d="M24,54a30,30 0,1 0,60 0a30,30 0,1 0,-60 0z" fill="none" stroke="url(#soig3b)" stroke-width="3"/><path d="M37,54a17,17 0,1 0,34 0a17,17 0,1 0,-34 0z" fill="none" stroke="url(#soig4b)" stroke-width="3.4"/><path d="M47,54a7,7 0,1 0,14 0a7,7 0,1 0,-14 0z" fill="url(#soig5b)"/><path d="M69.7,42a6,6 0,1 0,12 0a6,6 0,1 0,-12 0z" fill="#B5D9FF" fill-opacity="0.20"/><path d="M72.5,42a3.2,3.2 0,1 0,6.4 0a3.2,3.2 0,1 0,-6.4 0z" fill="#DCEEFF"/></svg>
-            </div>
-            <div>
-              <h4>Sonar <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
-              <span class="byline"><span class="av">B</span>Made by Brayden</span>
-            </div>
-          </div>
-          <p class="tagline">Chats and calls, on an older phone.</p>
-          <p class="desc">The Sonar chat and calls app built for Android 7.0 and newer. Same account, same servers, with some effects and call extras reduced. Large download (about 95 MB): it carries the on-device speech and calling libraries.</p>
-          <div class="meta">
-            <span class="tag"><span class="ms">science</span>Beta</span>
-            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
-            <span class="tag"><span class="ms">sell</span>v2.10-a7</span>
-          </div>
-          <details class="feat" open>
-            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div><ul>
-              <li><span class="ms">blur_off</span><span><b>No blur or glass</b>: Sea Glass is a plain tint, backdrops use a pre-blurred copy of your photo, and sensitive images stay hidden instead of blurred.</span></li>
-              <li><span class="ms">call</span><span><b>Calls</b>: voice and video calls work, but without the system call integration (Bluetooth headset and car buttons) and without picture-in-picture.</span></li>
-              <li><span class="ms">block</span><span><b>Not available on Android 7</b>: Loop clips, the Echolocation beta and the owner backup export. Each says so instead of crashing.</span></li>
-              <li><span class="ms">notifications</span><span><b>Notifications</b>: no per-category settings (Android 7 has no notification channels), no chat bubbles and no "add widget" button (long-press your home screen).</span></li>
-              <li><span class="ms">psychology</span><span><b>Smart features</b> (sticker cut-out, face lenses, translate, text from camera) depend on Google Play services being up to date on your phone.</span></li>
-              <li><span class="ms">vibration</span><span><b>Simpler haptics</b>: one plain buzz instead of the different haptic feels.</span></li>
-            </ul></div></div>
-          </details>
-          <div class="card-actions">
-            <a class="btn dl" href="https://github.com/1tekno4884-sketch/undertow-studio/releases/download/sonar-2.10-a7/Sonar-Android7.apk" data-name="Sonar (Android 7 beta)"><span class="ms">download</span>Download APK</a>
-            <span class="size"><span class="ms">folder_zip</span>95.0 MB</span>
-          </div>
-          <details class="feat fb" data-app="Sonar (Android 7 beta)">
-            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div>
-              <form class="fb-form" novalidate>
-                <div class="fb-kinds" role="group" aria-label="Type of feedback">
-                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
-                </div>
-                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
-                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
-                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
-                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
-              </form>
-            </div></div>
-          </details>
-        </article>
-
-        <article class="card" style="--accent:#1f5bff" data-updated="2026-12-10T19:16:10-06:00">
-          <div class="card-top">
-            <div class="app-icon" aria-hidden="true">
-              <svg viewBox="18 18 72 72"><defs><linearGradient id="coig1" gradientUnits="userSpaceOnUse" x1="90" y1="18" x2="18" y2="90"><stop offset="0" stop-color="#4FA8FF"/><stop offset=".55" stop-color="#1F5BFF"/><stop offset="1" stop-color="#071E6B"/></linearGradient><radialGradient id="coig2" gradientUnits="userSpaceOnUse" cx="54" cy="54" r="32"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.12"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><linearGradient id="coig3" gradientUnits="userSpaceOnUse" x1="34" y1="74" x2="74" y2="34"><stop offset="0" stop-color="#B5D9FF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#coig1)"/><path d="M54,54m-32,0a32,32 0,1 1,64 0a32,32 0,1 1,-64 0" fill="url(#coig2)"/><path d="M54,34 A20,20 0 1,0 74,54" fill="none" stroke="url(#coig3)" stroke-width="6" stroke-linecap="round"/><path d="M45,54.5 L51.5,61 L64,47.5" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M68.1,39.9m-4.2,0a4.2,4.2 0,1 1,8.4 0a4.2,4.2 0,1 1,-8.4 0" fill="#DCEEFF"/></svg>
-            </div>
-            <div>
-              <h4>Cobalt <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
-              <span class="byline"><span class="av">B</span>Made by Brayden</span>
-            </div>
-          </div>
-          <p class="tagline">Your day, on an older phone.</p>
-          <p class="desc">The Cobalt calendar, tasks, alarms and habits app built for Android 7.0 and newer. Same account and sync. Same account and servers where the app uses them.</p>
-          <div class="meta">
-            <span class="tag"><span class="ms">science</span>Beta</span>
-            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
-            <span class="tag"><span class="ms">sell</span>v1.7-a7</span>
-          </div>
-          <details class="feat" open>
-            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div><ul>
-              <li><span class="ms">notifications</span><span><b>Notifications</b>: Android 7 has no per-category notification settings, so there is one switch for the whole app.</span></li>
-              <li><span class="ms">verified</span><span><b>Everything else is the same</b>: sync, timers, planner and habits work as in Cobalt.</span></li>
-            </ul></div></div>
-          </details>
-          <div class="card-actions">
-            <a class="btn dl" href="Cobalt-Android7.apk" download="Cobalt-Android7.apk" data-name="Cobalt (Android 7 beta)"><span class="ms">download</span>Download APK</a>
-            <span class="size"><span class="ms">folder_zip</span>4.6 MB</span>
-          </div>
-          <details class="feat fb" data-app="Cobalt (Android 7 beta)">
-            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div>
-              <form class="fb-form" novalidate>
-                <div class="fb-kinds" role="group" aria-label="Type of feedback">
-                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
-                </div>
-                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
-                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
-                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
-                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
-              </form>
-            </div></div>
-          </details>
-        </article>
-
-        <article class="card" style="--accent:#18a9c4" data-updated="2026-12-12T01:00:00-06:00">
-          <div class="card-top">
-            <div class="app-icon" aria-hidden="true">
-              <svg viewBox="18 18 72 72"><defs><linearGradient id="tiig1" gradientUnits="userSpaceOnUse" x1="90" y1="18" x2="18" y2="90"><stop offset="0" stop-color="#4FA8FF"/><stop offset=".55" stop-color="#1F5BFF"/><stop offset="1" stop-color="#071E6B"/></linearGradient><linearGradient id="tiig2" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="72" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEEFF"/></linearGradient><linearGradient id="tiig3" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="72" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B5D9FF"/></linearGradient><linearGradient id="tiig4" gradientUnits="userSpaceOnUse" x1="36" y1="0" x2="72" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEEFF"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#tiig1)"/><path d="M36,42 L58,42 C64,42 66,38 70,38" fill="none" stroke="url(#tiig2)" stroke-width="4.5" stroke-linecap="round"/><path d="M36,54 L54,54 C62,54 63,47 72,47" fill="none" stroke="url(#tiig3)" stroke-width="4.5" stroke-linecap="round"/><path d="M36,66 L58,66 C64,66 66,70 70,70" fill="none" stroke="url(#tiig4)" stroke-width="4.5" stroke-linecap="round"/></svg>
-            </div>
-            <div>
-              <h4>Tide <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
-              <span class="byline"><span class="av">B</span>Made by Brayden</span>
-            </div>
-          </div>
-          <p class="tagline">A calm home screen, on an older phone.</p>
-          <p class="desc">The Tide launcher built for Android 7.0 and newer. Grid or List home, drawer, folders and widgets.</p>
-          <div class="meta">
-            <span class="tag"><span class="ms">science</span>Beta</span>
-            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
-            <span class="tag"><span class="ms">sell</span>v2.3-a7</span>
-          </div>
-          <details class="feat" open>
-            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div><ul>
-              <li><span class="ms">text_fields</span><span><b>System font only</b>: the bundled variable fonts fall back to your phone's font.</span></li>
-              <li><span class="ms">apps</span><span><b>Shortcuts</b>: no app shortcuts on Android 7.0, and other apps cannot add icons to your home screen.</span></li>
-              <li><span class="ms">palette</span><span><b>No wallpaper-colour theming</b>: choose an accent colour in Tide instead.</span></li>
-            </ul></div></div>
-          </details>
-          <div class="card-actions">
-            <a class="btn dl" href="Tide-Android7.apk" download="Tide-Android7.apk" data-name="Tide (Android 7 beta)"><span class="ms">download</span>Download APK</a>
-            <span class="size"><span class="ms">folder_zip</span>5.2 MB</span>
-          </div>
-          <details class="feat fb" data-app="Tide (Android 7 beta)">
-            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div>
-              <form class="fb-form" novalidate>
-                <div class="fb-kinds" role="group" aria-label="Type of feedback">
-                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
-                </div>
-                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
-                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
-                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
-                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
-              </form>
-            </div></div>
-          </details>
-        </article>
-
-        <article class="card" style="--accent:#2f8cff" data-updated="2026-12-10T19:16:10-06:00">
-          <div class="card-top">
-            <div class="app-icon" aria-hidden="true">
-              <svg viewBox="18 18 72 72"><defs><linearGradient id="swig1" gradientUnits="userSpaceOnUse" x1="90" y1="18" x2="18" y2="90"><stop offset="0" stop-color="#4FA8FF"/><stop offset=".55" stop-color="#1F5BFF"/><stop offset="1" stop-color="#071E6B"/></linearGradient><radialGradient id="swig2" gradientUnits="userSpaceOnUse" cx="54" cy="54" r="34"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.12"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><linearGradient id="swig3" gradientUnits="userSpaceOnUse" x1="28" y1="72" x2="80" y2="34"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#DCEEFF"/><stop offset="1" stop-color="#B5D9FF"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#swig1)"/><path d="M54,54m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" fill="url(#swig2)"/><path d="M28.80,49.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v5.00 a2.5,2.5 0 0 1 -5.0,0 v-5.00 a2.5,2.5 0 0 1 2.5,-2.5 z M37.20,45.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v13.00 a2.5,2.5 0 0 1 -5.0,0 v-13.00 a2.5,2.5 0 0 1 2.5,-2.5 z M45.60,39.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v25.00 a2.5,2.5 0 0 1 -5.0,0 v-25.00 a2.5,2.5 0 0 1 2.5,-2.5 z M54.00,33.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v37.00 a2.5,2.5 0 0 1 -5.0,0 v-37.00 a2.5,2.5 0 0 1 2.5,-2.5 z M62.40,37.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v29.00 a2.5,2.5 0 0 1 -5.0,0 v-29.00 a2.5,2.5 0 0 1 2.5,-2.5 z M70.80,43.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v17.00 a2.5,2.5 0 0 1 -5.0,0 v-17.00 a2.5,2.5 0 0 1 2.5,-2.5 z M79.20,48.00 h0 a2.5,2.5 0 0 1 2.5,2.5 v7.00 a2.5,2.5 0 0 1 -5.0,0 v-7.00 a2.5,2.5 0 0 1 2.5,-2.5 z" fill="url(#swig3)"/></svg>
-            </div>
-            <div>
-              <h4>Swell <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
-              <span class="byline"><span class="av">B</span>Made by Brayden</span>
-            </div>
-          </div>
-          <p class="tagline">Your music, on an older phone.</p>
-          <p class="desc">The Swell music player built for Android 7.0 and newer. Library, queue, Now Playing and the media notification.</p>
-          <div class="meta">
-            <span class="tag"><span class="ms">science</span>Beta</span>
-            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
-            <span class="tag"><span class="ms">sell</span>v1.5-a7</span>
-          </div>
-          <details class="feat" open>
-            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div><ul>
-              <li><span class="ms">text_fields</span><span><b>System font only</b>: the bundled variable fonts fall back to your phone's font.</span></li>
-              <li><span class="ms">blur_off</span><span><b>No blur</b>: blur and Sea Glass effects need Android 12, so they appear as plain tints.</span></li>
-            </ul></div></div>
-          </details>
-          <div class="card-actions">
-            <a class="btn dl" href="Swell-Android7.apk" download="Swell-Android7.apk" data-name="Swell (Android 7 beta)"><span class="ms">download</span>Download APK</a>
-            <span class="size"><span class="ms">folder_zip</span>6.1 MB</span>
-          </div>
-          <details class="feat fb" data-app="Swell (Android 7 beta)">
-            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div>
-              <form class="fb-form" novalidate>
-                <div class="fb-kinds" role="group" aria-label="Type of feedback">
-                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
-                </div>
-                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
-                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
-                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
-                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
-              </form>
-            </div></div>
-          </details>
-        </article>
-
-        <article class="card" style="--accent:#0fa3b1" data-updated="2026-12-10T19:16:10-06:00">
-          <div class="card-top">
-            <div class="app-icon" aria-hidden="true">
-              <svg viewBox="18 18 72 72"><defs><linearGradient id="laig1" gradientUnits="userSpaceOnUse" x1="90" y1="18" x2="18" y2="90"><stop offset="0" stop-color="#4FA8FF"/><stop offset=".55" stop-color="#1F5BFF"/><stop offset="1" stop-color="#071E6B"/></linearGradient><linearGradient id="laig2" gradientUnits="userSpaceOnUse" x1="34" y1="34" x2="76" y2="76"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#DCEEFF"/><stop offset="1" stop-color="#B5D9FF"/></linearGradient></defs><path d="M0,0h108v108h-108z" fill="url(#laig1)"/><path d="M0,82 C18,76 30,88 54,82 C78,76 90,88 108,82 L108,108 L0,108 Z" fill="#B5D9FF" fill-opacity="0.08"/><path d="M0,92 C18,86 30,98 54,92 C78,86 90,98 108,92 L108,108 L0,108 Z" fill="#B5D9FF" fill-opacity="0.08"/><path d="M54,36 A18,18 0 1,1 53.99,36 Z" fill="#B5D9FF" fill-opacity="0.20"/><path d="M54,32 A22,22 0 1,1 53.99,32 Z" fill="none" stroke="url(#laig2)" stroke-width="6.5"/><path d="M49.5,45.5 L63.5,54 L49.5,62.5 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/><path d="M73,27 Q74.2,33.8 81,35 Q74.2,36.2 73,43 Q71.8,36.2 65,35 Q71.8,33.8 73,27 Z" fill="#DCEEFF"/></svg>
-            </div>
-            <div>
-              <h4>Lagoon <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
-              <span class="byline"><span class="av">B</span>Made by Brayden</span>
-            </div>
-          </div>
-          <p class="tagline">Build games, on an older phone.</p>
-          <p class="desc">The Lagoon game builder built for Android 7.0 and newer.</p>
-          <div class="meta">
-            <span class="tag"><span class="ms">science</span>Beta</span>
-            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
-            <span class="tag"><span class="ms">sell</span>v1.3-a7</span>
-          </div>
-          <details class="feat" open>
-            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div><ul>
-              <li><span class="ms">text_fields</span><span><b>System font only</b>: the bundled variable fonts fall back to your phone's font.</span></li>
-              <li><span class="ms">public</span><span><b>Games run in your phone's WebView</b>: update "Android System WebView" in the Play Store if a game looks wrong.</span></li>
-            </ul></div></div>
-          </details>
-          <div class="card-actions">
-            <a class="btn dl" href="Lagoon-Android7.apk" download="Lagoon-Android7.apk" data-name="Lagoon (Android 7 beta)"><span class="ms">download</span>Download APK</a>
-            <span class="size"><span class="ms">folder_zip</span>3.4 MB</span>
-          </div>
-          <details class="feat fb" data-app="Lagoon (Android 7 beta)">
-            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div>
-              <form class="fb-form" novalidate>
-                <div class="fb-kinds" role="group" aria-label="Type of feedback">
-                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
-                </div>
-                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
-                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
-                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
-                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
-              </form>
-            </div></div>
-          </details>
-        </article>
-
-        <article class="card" style="--accent:#1E88A8" data-updated="2026-12-10T19:28:06-06:00">
-          <div class="card-top">
-            <div class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 108 108"><defs><linearGradient id="rfg1" gradientUnits="userSpaceOnUse" x1="108" y1="0" x2="0" y2="108"><stop offset="0" stop-color="#4FA8FF"/><stop offset=".55" stop-color="#1F5BFF"/><stop offset="1" stop-color="#071E6B"/></linearGradient></defs><rect width="108" height="108" fill="url(#rfg1)"/><path d="M0,78 C20,66 36,90 58,78 S92,66 108,76 L108,108 L0,108z" fill="#fff" fill-opacity=".13"/><path fill="#fff" d="M42,70 L42,46 C42,41 50,41 50,46 L50,70z"/><path fill="#fff" fill-opacity=".95" d="M52,70 L52,34 C52,28 62,28 62,34 L62,70z"/><path fill="#fff" fill-opacity=".9" d="M64,70 L64,48 C64,43 72,43 72,48 L72,70z"/><path fill="#fff" d="M34,72 C42,66 48,78 56,72 S70,66 78,72 L78,76 C70,70 64,82 56,76 S42,70 34,76z"/></svg>
-            </div>
-            <div>
-              <h4>Reef <span class="tag beta-chip"><span class="ms">science</span>Beta</span></h4>
-              <span class="byline"><span class="av">B</span>Made by Brayden</span>
-            </div>
-          </div>
-          <p class="tagline">A calm browser, on an older phone.</p>
-          <p class="desc">The Reef browser built for Android 7.0 and newer, with the same Spaces, start page, password manager and sync. Same account and servers where the app uses them.</p>
-          <div class="meta">
-            <span class="tag"><span class="ms">science</span>Beta</span>
-            <span class="tag"><span class="ms">android</span>Android 7.0+</span>
-            <span class="tag"><span class="ms">sell</span>v1.2-a7</span>
-          </div>
-          <details class="feat" open>
-            <summary><span class="ms">tune</span>What's different on Android 7<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div><ul>
-              <li><span class="ms">animation</span><span><b>Animations reduced by default</b>: switching tabs is plain, because heavy animations can run out of memory on some Android 7 phones. You can change it in Settings.</span></li>
-              <li><span class="ms">shield</span><span><b>Depends on your WebView</b>: Safe Browsing, per-profile private tabs and automatic dark mode need an up-to-date Android System WebView.</span></li>
-            </ul></div></div>
-          </details>
-          <div class="card-actions">
-            <a class="btn dl" href="Reef-Android7.apk" download="Reef-Android7.apk" data-name="Reef (Android 7 beta)"><span class="ms">download</span>Download APK</a>
-            <span class="size"><span class="ms">folder_zip</span>3.0 MB</span>
-          </div>
-          <details class="feat fb" data-app="Reef (Android 7 beta)">
-            <summary><span class="ms">feedback</span>Send feedback<span class="ms chev">expand_more</span></summary>
-            <div class="feat-body"><div>
-              <form class="fb-form" novalidate>
-                <div class="fb-kinds" role="group" aria-label="Type of feedback">
-                  <button type="button" class="fb-chip" aria-pressed="true" data-kind="Bug report">Bug</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Idea">Idea</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Question">Question</button>
-                  <button type="button" class="fb-chip" aria-pressed="false" data-kind="Praise">Praise</button>
-                </div>
-                <textarea name="msg" placeholder="What happened on your Android 7 phone?" aria-label="Your message"></textarea>
-                <input name="device" placeholder="Your phone and Android version (e.g. Galaxy S7, Android 7.0)" aria-label="Your device">
-                <button class="btn dl" type="submit"><span class="ms">send</span>Open email</button>
-                <p class="fb-note">Opens your email app with everything filled in, ready to send to <a href="mailto:undertowstudio48@gmail.com">undertowstudio48@gmail.com</a>.</p>
-              </form>
-            </div></div>
-          </details>
         </article>
 
       </div>
@@ -2035,6 +1820,24 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
   </div>
 </footer>
 
+<dialog class="pick" id="pick" aria-labelledby="pickTitle">
+  <div class="pk-head">
+    <h2 id="pickTitle">Select apps</h2>
+    <button class="icon-btn" type="button" id="pickClose" aria-label="Close"><span class="ms">close</span></button>
+  </div>
+  <p class="pk-sub" id="pickSub" aria-live="polite"></p>
+  <div class="pk-tools" role="group" aria-label="Quick select">
+    <button class="pk-chip" type="button" data-sel="updates"><span class="ms">update</span>Updates</button>
+    <button class="pk-chip" type="button" data-sel="all"><span class="ms">done_all</span>Select all</button>
+    <button class="pk-chip" type="button" data-sel="none"><span class="ms">remove_done</span>Select none</button>
+  </div>
+  <div class="pk-list" id="pickList"></div>
+  <div class="pk-foot">
+    <p class="pk-hint"><span class="ms">info</span><span>Your browser may ask to allow multiple downloads: choose Allow.</span></p>
+    <button class="btn pk-go" type="button" id="pickGo" disabled><span class="ms">download</span><span id="pickGoText">Download selected (0)</span></button>
+  </div>
+</dialog>
+
 <div class="snackbar" id="snack" role="status" aria-live="polite"><span class="ms fill">download_done</span><span id="snackText"></span></div>
 <button class="to-top" id="toTop" aria-label="Back to top"><span class="ms">arrow_upward</span></button>
 
@@ -2082,44 +1885,170 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
     items.forEach(function(i){io.observe(i)});
   }else items.forEach(function(i){i.classList.add('in')});
 
-  // category filter
-  // download all: a small menu lets you pick which set (one at a time per download, so the browser doesn't block them)
+  // ---------- downloads: shared queue, version memory, Download all menu, Select apps picker ----------
+  // Every download link that counts has data-pick (android | variant | desktop). Its version is data-ver, or
+  // else the card's "sell" tag. The version you last downloaded is kept per download name in localStorage.
+  var VKEY='us-dl-versions',VARKEY='us-dl-variant';
+  function getJ(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}}
+  function setJ(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function verOf(a){
+    if(a.dataset.ver)return a.dataset.ver;
+    var c=a.closest('.card'),v='';if(!c)return v;
+    c.querySelectorAll('.meta .tag').forEach(function(t){var i=t.querySelector('.ms');if(i&&i.textContent.trim()==='sell')v=t.textContent.replace('sell','').trim().replace(/^v/,'')});
+    return v;
+  }
+  function cmpVer(x,y){ // >0 when x is newer than y
+    var a=String(x).split('-')[0].split('.').map(Number),b=String(y).split('-')[0].split('.').map(Number);
+    for(var i=0;i<Math.max(a.length,b.length);i++){var d=(a[i]||0)-(b[i]||0);if(d)return d}
+    return 0;
+  }
+  function record(a){var m=getJ(VKEY);m[a.dataset.name]=verOf(a);setJ(VKEY,m)}
+  var snack=document.getElementById('snack'),snackText=document.getElementById('snackText'),timer;
+  function toast(t){snackText.textContent=t;snack.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){snack.classList.remove('show')},3200)}
+  // single downloads (a real click on any card link) show a note and remember the version too
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a.dl[data-name],a[data-pick]');
+    if(!a||!a.getAttribute('href'))return;
+    if(a.dataset.pick)record(a);
+    toast('Downloading '+a.dataset.name+'…');
+  });
+  // start one download without moving the page; used by Download all and the picker
+  function fire(a,host){
+    var t=document.createElement('a');t.href=a.href;t.hidden=true;
+    if(a.hasAttribute('download'))t.setAttribute('download',a.getAttribute('download'));
+    (host||document.body).appendChild(t);t.click();t.remove();
+    record(a);toast('Downloading '+a.dataset.name+'…');
+  }
+  // one at a time with a short gap, so browsers don't drop any; links to another site (GitHub releases) get a longer gap
+  function queue(links,onStep,onDone,host){
+    var i=0;
+    (function next(){
+      if(i>=links.length){onDone&&onDone();return}
+      var a=links[i++];onStep&&onStep(i,links.length,a);fire(a,host);
+      setTimeout(next,a.host===location.host?900:2500);
+    })();
+  }
+  function mainLinks(){return [].slice.call(document.querySelectorAll('.group[data-cat="android"] a[data-pick="android"][href]')).filter(function(a){return !a.closest('.secret-box')})}
+
+  // Download all menu
   (function(){
     var btn=document.getElementById('dlAllBtn'),menu=document.getElementById('dlAllMenu');if(!btn||!menu)return;
     function openMenu(o){menu.hidden=!o;btn.setAttribute('aria-expanded',String(o))}
     btn.addEventListener('click',function(e){e.stopPropagation();openMenu(menu.hidden)});
     document.addEventListener('click',function(e){if(!menu.hidden&&!menu.contains(e.target)&&e.target!==btn)openMenu(false)});
     document.addEventListener('keydown',function(e){if(e.key==='Escape')openMenu(false)});
-
     function linksFor(mode){
-      var cards=[].slice.call(document.querySelectorAll('.group[data-cat="android"] > .grid > article.card, .group[data-cat="betas"] > .grid > article.card'));
-      if(mode==='stable')cards=cards.filter(function(c){return c.closest('.group').dataset.cat==='android'});
-      else if(mode==='beta')cards=cards.filter(function(c){return c.closest('.group').dataset.cat==='betas'});
-      else if(mode==='recent')cards=cards.filter(function(c){
-        var u=c.getAttribute('data-updated');if(!u)return false;
-        return (Date.now()-new Date(u).getTime())<24*3600*1000;
-      });
-      var links=[];
-      cards.forEach(function(c){
-        var a=c.querySelector('.card-actions > a.btn.dl');
-        if(a&&a.getAttribute('href'))links.push(a);
+      if(mode==='variant')return [].slice.call(document.querySelectorAll('a[data-pick="variant"][href]'));
+      var links=mainLinks();
+      if(mode==='recent')links=links.filter(function(a){
+        var u=a.closest('.card').getAttribute('data-updated');
+        return u&&(Date.now()-new Date(u).getTime())<24*3600*1000;
       });
       return links;
     }
-    [].slice.call(menu.querySelectorAll('.dl-menu-item')).forEach(function(item){
+    var orig=btn.innerHTML;
+    [].slice.call(menu.querySelectorAll('.dl-menu-item[data-mode]')).forEach(function(item){
       item.addEventListener('click',function(){
         openMenu(false);
-        var orig='<span class="ms">download_for_offline</span>Download all<span class="ms" style="margin-left:2px">arrow_drop_down</span>';
         var links=linksFor(item.dataset.mode);
         if(!links.length){btn.innerHTML='<span class="ms">info</span>Nothing to download';setTimeout(function(){btn.innerHTML=orig},1600);return}
-        btn.disabled=true;var i=0;
-        (function next(){
-          if(i>=links.length){btn.innerHTML=orig;btn.disabled=false;return}
-          btn.innerHTML='<span class="ms">download_for_offline</span>Downloading '+(i+1)+' of '+links.length+'…';
-          links[i].click();i++;setTimeout(next,700);
-        })();
+        btn.disabled=true;
+        queue(links,function(n,t){btn.innerHTML='<span class="ms">download_for_offline</span>Downloading '+n+' of '+t+'…'},
+          function(){btn.innerHTML=orig;btn.disabled=false});
       });
     });
+    [].slice.call(menu.querySelectorAll('[data-open-picker]')).forEach(function(i){i.addEventListener('click',function(){openMenu(false)})});
+  })();
+
+  // Select apps picker
+  (function(){
+    var dlg=document.getElementById('pick');if(!dlg)return;
+    var list=document.getElementById('pickList'),sub=document.getElementById('pickSub'),go=document.getElementById('pickGo'),
+        goText=document.getElementById('pickGoText'),rows=[],busy=false,opener=null;
+    function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+    function iconFor(a,n){
+      if(a.closest('#secretDl'))return '<span class="pk-ic sym" aria-hidden="true"><span class="ms">router</span></span>';
+      var ic=a.closest('.card')&&a.closest('.card').querySelector('.app-icon');
+      if(!ic)return '<span class="pk-ic sym" aria-hidden="true"><span class="ms">download</span></span>';
+      var id='p'+n;
+      return '<span class="pk-ic" aria-hidden="true">'+ic.innerHTML.replace(/id="([^"]+)"/g,'id="$1-'+id+'"').replace(/url\(#([^)]+)\)/g,'url(#$1-'+id+')')+'</span>';
+    }
+    function current(r){return r.v&&r.vin.checked?r.v:r.a}
+    function status(r){
+      var a=current(r),live=verOf(a),had=getJ(VKEY)[a.dataset.name];
+      if(had==null)return {k:'new',live:live};
+      return {k:cmpVer(live,had)>0?'update':'ok',live:live,had:had};
+    }
+    function paint(r){
+      var st=status(r);r.st=st.k;
+      var badge=st.k==='update'?'<span class="pk-badge">Update</span>':st.k==='ok'?'<span class="pk-badge ok">Up to date</span>':'';
+      var line='v'+esc(st.live)+(st.k==='update'?' · you downloaded v'+esc(st.had):st.k==='new'?' · not downloaded yet':'');
+      r.txt.innerHTML='<b>'+esc(r.a.dataset.name)+badge+'</b><small>'+line+'</small>';
+    }
+    function count(){
+      var n=0;rows.forEach(function(r){r.row.classList.toggle('on',r.cb.checked);if(r.cb.checked)n++});
+      goText.textContent='Download selected ('+n+')';go.disabled=busy||!n;
+    }
+    function build(){
+      var vars=getJ(VARKEY),groups={android:[],desktop:[]},n=0;rows=[];list.innerHTML='';
+      document.querySelectorAll('a[data-pick="android"],a[data-pick="desktop"]').forEach(function(a){
+        if(!a.getAttribute('href'))return; // still locked
+        var v=null;
+        if(a.dataset.pick==='android'&&!a.closest('.secret-box'))v=a.closest('.card').querySelector('a[data-pick="variant"][href]');
+        groups[a.dataset.pick].push({a:a,v:v});
+      });
+      [['android','android','Android apps'],['desktop','computer','Desktop and PC']].forEach(function(g){
+        if(!groups[g[0]].length)return;
+        var h=document.createElement('h3');h.innerHTML='<span class="ms">'+g[1]+'</span>'+g[2];list.appendChild(h);
+        groups[g[0]].forEach(function(r){
+          var i=n++,row=document.createElement('div');row.className='pk-row';
+          var varLbl=r.v?[].filter.call(r.v.childNodes,function(t){return t.nodeType===3}).map(function(t){return t.textContent}).join('').trim():'';
+          row.innerHTML='<label class="pk-main"><input type="checkbox">'+iconFor(r.a,i)+'<span class="pk-txt"></span></label>'+
+            (r.v?'<label class="pk-var"><input type="checkbox" aria-label="'+esc(r.a.dataset.name+': '+varLbl)+'">'+esc(varLbl.replace(/ version$/,''))+'<span class="long">version</span></label>':'');
+          list.appendChild(row);
+          r.row=row;r.cb=row.querySelector('.pk-main input');r.txt=row.querySelector('.pk-txt');r.vin=row.querySelector('.pk-var input');
+          if(r.vin){
+            r.vin.checked=!!vars[r.a.dataset.name];
+            r.vin.addEventListener('change',function(){
+              var m=getJ(VARKEY);if(r.vin.checked)m[r.a.dataset.name]=1;else delete m[r.a.dataset.name];setJ(VARKEY,m);
+              paint(r);if(r.st==='update')r.cb.checked=true;count();
+            });
+          }
+          paint(r);r.cb.checked=r.st==='update';r.cb.addEventListener('change',count);
+          rows.push(r);
+        });
+      });
+      summary();count();
+    }
+    function summary(){
+      var ups=rows.filter(function(r){return r.st==='update'}).length,known=rows.some(function(r){return r.st!=='new'});
+      sub.textContent=!known?'Tick the apps you want. After that, this list remembers what you downloaded and ticks only the apps that have a newer version.'
+        :ups?ups+(ups===1?' app has':' apps have')+' a newer version than the one you last downloaded here, so '+(ups===1?'it is':'they are')+' ticked.'
+        :'Everything you downloaded here is up to date. Tick anything else you want.';
+    }
+    function open(){
+      if(busy){dlg.showModal?dlg.showModal():dlg.setAttribute('open','');return}
+      opener=document.activeElement;build();
+      if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+      var f=rows.filter(function(r){return r.cb.checked})[0]||rows[0];if(f)f.cb.focus();
+    }
+    function close(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+    dlg.addEventListener('close',function(){if(opener&&opener.focus)opener.focus()});
+    document.querySelectorAll('[data-open-picker]').forEach(function(b){b.addEventListener('click',open)});
+    document.getElementById('pickClose').addEventListener('click',close);
+    dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
+    dlg.querySelectorAll('[data-sel]').forEach(function(b){b.addEventListener('click',function(){
+      var m=b.dataset.sel;rows.forEach(function(r){r.cb.checked=m==='all'||(m==='updates'&&r.st==='update')});count();
+    })});
+    go.addEventListener('click',function(){
+      var links=rows.filter(function(r){return r.cb.checked}).map(current);if(!links.length)return;
+      busy=true;count();
+      queue(links,function(n,t){goText.textContent='Downloading '+n+' of '+t+'…'},function(){
+        busy=false;rows.forEach(function(r){paint(r);r.cb.checked=false});summary();count();
+        goText.textContent='Done';setTimeout(count,1600);
+      },dlg);
+    });
+    if(location.hash==='#select-apps')open();
   })();
 
   var chips=[].slice.call(document.querySelectorAll('.chip')),groups=[].slice.call(document.querySelectorAll('.group'));
@@ -2139,15 +2068,8 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
     });
   })});
 
-  // #betas deep link selects the Betas tab
-  if(location.hash==='#betas'){var bc=document.querySelector('.chip[data-filter="betas"]');if(bc)bc.click()}
-
-  // download feedback
-  var snack=document.getElementById('snack'),snackText=document.getElementById('snackText'),timer;
-  document.querySelectorAll('.dl').forEach(function(a){a.addEventListener('click',function(){
-    snackText.textContent='Downloading '+a.dataset.name+'…';
-    snack.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){snack.classList.remove('show')},3200);
-  })});
+  // old #betas links: the Android 7 versions now live on each app's card
+  if(location.hash==='#betas')addEventListener('load',function(){setTimeout(function(){var dl=document.getElementById('downloads');if(dl)dl.scrollIntoView()},50)});
 
   document.getElementById('year').textContent=new Date().getFullYear();
 })();
@@ -2216,15 +2138,20 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
     var w=0;[].forEach.call(word.children,function(l){w+=l.offsetWidth});
     var avail=mega.parentNode.clientWidth;
     if(w>0)word.style.setProperty('--mega',(100*avail/w*.955)+'px');
+    // narrow screens: the icon band sits right under the word
+    var band=document.getElementById('floatIcons');
+    if(matchMedia('(max-width:900px)').matches){var y=word.offsetHeight+4,e=word;while(e&&e!==hero){y+=e.offsetTop;e=e.offsetParent}band.style.top=y+'px'}
+    else band.style.top='';
   }
   fit();addEventListener('resize',fit);
   if(document.fonts){document.fonts.ready.then(fit);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fit)}
   addEventListener('load',function(){fit();setTimeout(fit,400);setTimeout(fit,1500)});
 
   // floating icons cloned from the cards (ids renamed so gradients still resolve)
-  var spots=[ // x, y (% of hero), size, rotation, depth
-    ['2%','54%',112,-10,26],['17%','58%',92,8,40],['30%','34%',100,-6,18],['45%','53%',88,12,46],
-    ['58%','37%',116,-8,22],['71%','55%',94,10,38],['83%','41%',108,-12,28],['90%','56%',84,9,48],['8%','35%',72,14,52]];
+  var spots=[ // x, y (% of hero), size, rotation, depth: one per card, in card order
+    ['2%','54%',108,-10,26],['10%','34%',76,14,52],['18%','59%',90,8,40],['27%','37%',96,-6,18],
+    ['36%','58%',80,10,44],['44%','35%',104,-8,22],['53%','56%',86,12,46],['61%','38%',78,-12,30],
+    ['68%','58%',104,-8,22],['77%','38%',88,10,38],['85%','56%',96,-12,28],['92%','36%',72,9,48]];
   var fi=document.getElementById('floatIcons'),n=0;
   [].forEach.call(document.querySelectorAll('.card .app-icon'),function(ic){
     if(n>=spots.length)return;var sp=spots[n],id='h'+n;
@@ -2251,9 +2178,9 @@ details.feat.fb summary>.ms:first-child{color:var(--tint)}
 
   // count-up
   (function(){var c=document.querySelectorAll('.card'),a=document.querySelectorAll('.group[data-cat="android"] .card'),q=document.querySelectorAll('[data-count]');
-    if(c.length&&q.length>2){q[0].dataset.count=c.length;q[1].dataset.count=a.length;q[2].dataset.count=c.length-a.length}})();
+    if(c.length&&q.length>2){q[0].dataset.count=c.length;q[1].dataset.count=a.length;q[2].dataset.count=document.querySelectorAll('.group[data-cat="os"] .card').length}})();
   [].forEach.call(document.querySelectorAll('[data-count]'),function(el){
-    var to=+el.dataset.count;if(reduce||!to)return;var t0=performance.now()+900;el.textContent='0';
+    var to=+el.dataset.count;if(reduce||!to){el.textContent=to;return}var t0=performance.now()+900;el.textContent='0';
     (function tick(t){var p=Math.min(1,Math.max(0,(t-t0)/1100));el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(performance.now());
   });
 

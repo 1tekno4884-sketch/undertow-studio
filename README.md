@@ -9,6 +9,13 @@ Static website files. Made by Brayden.
   new file in, then add a row for the old version in `archive.html` and keep its "Current" row up to date.
 - Every download shows its SHA-256 next to the install steps; update it whenever the file changes.
 - Cards have `data-updated="<ISO time>"`; set it to the release time to show the "Recently updated" tag for 24 h.
+- **Older-Android builds** (`<App>-Android7.apk`, `Shoal-Android8.apk`) sit on each app's own card: a second
+  "Android 7 version" button next to the main APK and an "Android 7 version" details block. There is no Betas section any more.
+- **Download links and the "Select apps" picker:** every download that the picker and "Download all" know about has
+  `data-pick="android"` (main APK), `"variant"` (the Android 7/8 build on the same card) or `"desktop"`, plus a unique
+  `data-name`. Its version is `data-ver` if set, otherwise the card's `v…` tag. Variant and desktop links carry `data-ver`:
+  **bump it with each release** or the picker won't flag the update. The picker remembers the version you last downloaded
+  per `data-name` in localStorage (`us-dl-versions`), so keep `data-name` stable. `#select-apps` opens the picker.
 - **Hidden downloads:** the MAC Switcher files (`MacSwitch-linux.tar.gz`, `MacSwitch-macos.dmg`,
   `MacSwitch-windows.exe`, v1.0 at `archive/MacSwitch-hyprland-1.0.tar.gz` and the 2.0 Python zips at
   `archive/MacSwitch-{macos,windows}-2.0-python.zip`) are only linked from the secret box on
