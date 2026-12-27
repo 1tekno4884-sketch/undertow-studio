@@ -1105,9 +1105,38 @@ button.nav-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
           <button class="chip" data-filter="android" aria-pressed="false"><span class="ms">check</span>Android apps</button>
           <button class="chip" data-filter="os" aria-pressed="false"><span class="ms">check</span>Operating systems</button>
           <button class="chip" data-filter="pc" aria-pressed="false"><span class="ms">check</span>PC apps</button>
+          <button class="chip" data-filter="games" aria-pressed="false"><span class="ms">check</span>Games</button>
         </div>
       </div>
     </div>
+
+    <!-- ===== Web games ===== -->
+    <section class="group" data-cat="games" id="games" style="scroll-margin-top:88px">
+      <div class="group-title"><span class="ic"><span class="ms fill">sports_esports</span></span><h3>Play in your browser</h3></div>
+      <p class="group-desc">Nothing to download: open it and play.</p>
+      <div class="grid">
+        <article class="card" style="--accent:#1f5bff" id="riptide">
+          <div class="card-top">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 108 108"><rect width="108" height="108" fill="#0b2a6b"/><path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" d="M18 46q12-14 24 0t24 0 24 0M18 68q12-14 24 0t24 0 24 0"/></svg>
+            </div>
+            <div>
+              <h4>Riptide Royale</h4>
+              <span class="byline"><span class="av">B</span>Made by Brayden</span>
+            </div>
+          </div>
+          <p class="tagline">A sci-fi battle royale you play in the browser.</p>
+          <p class="desc">Free, no install and no sign-up. Drop in and be the last one standing.</p>
+          <div class="meta">
+            <span class="tag"><span class="ms">category</span>Game</span>
+            <span class="tag"><span class="ms">public</span>Web</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn dl" href="https://1tekno4884-sketch.github.io/riptide-royale/"><span class="ms">play_arrow</span>Play</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <!-- ===== Android apps ===== -->
     <section class="group" data-cat="android">
@@ -2800,7 +2829,7 @@ button.nav-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
   }
 
   // count-up
-  (function(){var c=document.querySelectorAll('.card'),a=document.querySelectorAll('.group[data-cat="android"] .card'),q=document.querySelectorAll('[data-count]');
+  (function(){var c=document.querySelectorAll('.group:not([data-cat="games"]) .card'),a=document.querySelectorAll('.group[data-cat="android"] .card'),q=document.querySelectorAll('[data-count]');
     if(c.length&&q.length>2){q[0].dataset.count=c.length;q[1].dataset.count=a.length;q[2].dataset.count=document.querySelectorAll('.group[data-cat="os"] .card').length}})();
   [].forEach.call(document.querySelectorAll('[data-count]'),function(el){
     var to=+el.dataset.count;if(reduce||!to){el.textContent=to;return}var t0=performance.now()+900;el.textContent='0';
